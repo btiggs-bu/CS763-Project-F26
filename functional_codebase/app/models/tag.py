@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Create SQLAlchemy models and associations for tags on threads and posts."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_seed_integration)
+# - Manual API/database testing using seed data and Postman
+
 from sqlalchemy import CheckConstraint, ForeignKey, Index, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 

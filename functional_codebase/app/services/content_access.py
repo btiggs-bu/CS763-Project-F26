@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Implement shared thread and content access checks for posts and comments."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_user_thread_api)
+# - Manual API testing using Postman
+
 from fastapi import HTTPException, status
 
 from app.models.enums import RoleName, ThreadRestrictionLevel

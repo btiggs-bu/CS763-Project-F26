@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Create the initial FastAPI application structure and register the API routers."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_post_comment_api, test_user_thread_api)
+# - Manual API testing using Postman
+
 from fastapi import FastAPI
 
 from app.api.comments import router as comments_router

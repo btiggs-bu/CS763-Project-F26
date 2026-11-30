@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Design Pydantic schemas for the application error envelope and validation errors."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_schema_integration)
+# - Manual API/database testing using seed data and Postman
+
 from datetime import datetime
 from enum import Enum
 from uuid import UUID

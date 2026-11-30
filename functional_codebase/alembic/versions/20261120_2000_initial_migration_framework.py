@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Initialize Alembic migration tracking for the RBPDB database."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_schema_integration)
+# - Manual database testing using seed data and Postman
+
 """Initialize Alembic migration tracking.
 
 Revision ID: 20261120_2000

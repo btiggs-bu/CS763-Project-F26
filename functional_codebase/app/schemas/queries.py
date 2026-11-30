@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Create Pydantic query schemas with examples and filters for all list endpoints."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_schema_validation)
+# - Manual API testing using Postman
+
 from typing import Literal
 
 from pydantic import Field, PositiveInt

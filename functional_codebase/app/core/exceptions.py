@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Create consistent FastAPI exception handlers for validation, integrity, and server errors."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_post_comment_api)
+# - Manual API testing using Postman
+
 import logging
 from datetime import datetime, timezone
 from uuid import uuid4

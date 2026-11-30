@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Implement repository support for creating and associating tags."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_content_repositories)
+# - Manual API testing using Postman
+
 from collections.abc import Sequence
 
 from sqlalchemy import select

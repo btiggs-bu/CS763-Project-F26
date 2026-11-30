@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Create Pydantic environment configuration and PostgreSQL database URL management."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_schema_integration)
+# - Manual database testing using seed data and Postman
+
 from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy.engine import URL

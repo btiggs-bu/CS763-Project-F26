@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Create Pydantic tag request types and validation constraints."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_schema_validation)
+# - Manual API testing using Postman
+
 from typing import Annotated
 
 from pydantic import AfterValidator, Field, PositiveInt

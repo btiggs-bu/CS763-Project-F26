@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Create SQLAlchemy user, role, and membership models with required constraints."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_relationships_integration)
+# - Manual API/database testing using seed data and Postman
+
 from datetime import datetime
 
 from sqlalchemy import (

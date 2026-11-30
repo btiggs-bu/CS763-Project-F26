@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Implement User service operations for CRUD, duplicate checks, role assignment, and soft deletion."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_user_thread_services)
+# - Manual API testing using Postman
+
 from datetime import datetime, timezone
 
 from fastapi import HTTPException, status

@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Define consistent API error response envelopes and reusable OpenAPI error descriptions."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_post_comment_api)
+# - Manual API testing using Postman
+
 from app.schemas.errors import ErrorEnvelope
 from app.api.openapi_examples import json_error_example
 

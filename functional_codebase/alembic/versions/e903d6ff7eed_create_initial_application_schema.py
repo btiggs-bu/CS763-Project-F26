@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Create the initial PostgreSQL application schema migration for all RBPDB entities."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_schema_integration)
+# - Manual database testing using seed data and Postman
+
 """create initial application schema
 
 Revision ID: e903d6ff7eed

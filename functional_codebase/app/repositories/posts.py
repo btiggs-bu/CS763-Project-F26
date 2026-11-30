@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Implement Post repository operations for CRUD, filtering, tags, and deletion."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_content_repositories)
+# - Manual API/database testing using seed data and Postman
+
 from collections.abc import Sequence
 from datetime import datetime, timezone
 from typing_extensions import NotRequired, TypedDict

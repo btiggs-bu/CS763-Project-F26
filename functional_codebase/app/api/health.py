@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Create API and PostgreSQL health endpoints with OpenAPI documentation."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_openapi_documentation)
+# - Manual API testing using Postman
+
 import logging
 
 from fastapi import APIRouter, Depends, HTTPException, status

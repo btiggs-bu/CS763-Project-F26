@@ -1,4 +1,13 @@
 from collections.abc import Hashable
+# Tool: GitHub Copilot
+# Prompt Summary: "Create shared Pydantic base schemas, partial update behavior, timestamps, and list responses."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_schema_validation)
+# - Manual API testing using Postman
+
 from datetime import datetime
 from typing import ClassVar, Generic, TypeVar
 

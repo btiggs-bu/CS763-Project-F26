@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Export Pydantic schemas for consistent imports across API routes and services."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_schema_validation)
+# - Manual API testing using Postman
+
 from app.schemas.comments import (
     CommentBase,
     CommentCreate,

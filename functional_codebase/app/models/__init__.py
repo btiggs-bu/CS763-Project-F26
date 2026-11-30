@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Export SQLAlchemy models and database metadata for application and migration use."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_schema_integration)
+# - Manual API/database testing using seed data and Postman
+
 from app.db.database import Base
 from app.models.content import Comment, Post
 from app.models.enums import (

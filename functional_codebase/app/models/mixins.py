@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Create reusable SQLAlchemy timestamp and primary-key mixins."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_schema_integration)
+# - Manual database testing using seed data and Postman
+
 from datetime import datetime
 
 from sqlalchemy import DateTime, func

@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Implement the Post and Comment API functionality using the existing SQLAlchemy models"
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_post_comment_api)
+# - Manual API testing using Postman
+
 from sqlalchemy import (
     CheckConstraint,
     Enum as SAEnum,

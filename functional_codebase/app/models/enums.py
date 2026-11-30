@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Define SQLAlchemy enums for role, thread, post, comment, and moderation values."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_schema_integration)
+# - Manual API/database testing using seed data and Postman
+
 from enum import Enum
 
 

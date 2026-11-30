@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Design Pydantic create, update, response, and list schemas for users and role assignments."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_schema_validation)
+# - Manual API testing using Postman
+
 from datetime import datetime
 from typing import Annotated
 

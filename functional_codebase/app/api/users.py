@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Implement User CRUD functionality with Pydantic validation, repository access, and consistent errors."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_user_thread_api)
+# - Manual API testing using Postman
+
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query, Response, status

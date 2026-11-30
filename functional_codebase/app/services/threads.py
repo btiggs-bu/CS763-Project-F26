@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Implement Thread service operations for hierarchy validation, CRUD, tags, and persistence."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_user_thread_services)
+# - Manual API testing using Postman
+
 from fastapi import HTTPException, status
 from sqlalchemy.orm import Session
 

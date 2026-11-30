@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Create reusable SQLAlchemy repository primitives for database CRUD operations."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_user_thread_repositories)
+# - Manual API testing using Postman
+
 from typing import Generic, TypeVar
 
 from sqlalchemy.orm import Session

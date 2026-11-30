@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Design Pydantic create, update, response, and list schemas for lab, course, and project threads."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_schema_validation)
+# - Manual API testing using Postman
+
 from typing import Annotated, Literal, TypeAlias
 
 from pydantic import Field, PositiveInt, model_validator

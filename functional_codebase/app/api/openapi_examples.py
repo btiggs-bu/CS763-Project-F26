@@ -1,3 +1,11 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Create reusable FastAPI request, response, parameter, and error examples for generated OpenAPI documentation."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Manual API/database testing using seed data and Postman
+
 from typing import Any
 
 from fastapi import Body, Path

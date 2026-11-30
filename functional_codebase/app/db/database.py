@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Create SQLAlchemy engine, session, base model, and FastAPI database dependency configuration."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_schema_integration)
+# - Manual API/database testing using seed data and Postman
+
 from collections.abc import Generator
 
 from sqlalchemy import create_engine

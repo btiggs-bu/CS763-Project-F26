@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Create SQLAlchemy thread models and lab, course, and project subtype relationships."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_relationships_integration)
+# - Manual API/database testing using seed data and Postman
+
 from sqlalchemy import (
     CheckConstraint,
     Enum as SAEnum,

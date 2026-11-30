@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Configure Alembic to load application settings and SQLAlchemy metadata for migrations."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_schema_integration)
+# - Manual database testing using seed data and Postman
+
 from logging.config import fileConfig
 
 from alembic import context

@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Implement reusable database search filtering for API list operations."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_content_repositories)
+# - Manual API/database testing using seed data and Postman
+
 from collections.abc import Sequence
 
 from sqlalchemy import func, or_

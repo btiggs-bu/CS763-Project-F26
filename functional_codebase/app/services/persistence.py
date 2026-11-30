@@ -1,3 +1,11 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Implement reusable transaction handling for service-layer database writes."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Manual API/database testing using Postman
+
 from collections.abc import Generator
 from contextlib import contextmanager
 

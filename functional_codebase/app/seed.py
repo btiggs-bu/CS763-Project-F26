@@ -1,3 +1,12 @@
+# Tool: GitHub Copilot
+# Prompt Summary: "Create repeatable seed data for roles, users, labs, courses, projects, threads, tags, posts, and nested comments."
+# AI Contribution: 100%
+# Human Modifications: None
+#
+# Verification:
+# - Unit tests (test_seed_integration)
+# - Manual API testing using Postman
+
 import argparse
 import logging
 from collections.abc import Sequence
