@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": ".ai_logs/AI_external_log_build.md",
+                "file": "functional_codebase/POSTMAN_MANUAL_TESTS.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "AI_external_log_build"
+              "title": "POSTMAN_MANUAL_TESTS"
             }
           }
         ]
@@ -83,7 +83,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200
+    "width": 200,
+    "collapsed": true
   },
   "right": {
     "id": "8709a0b2bbdefe07",
@@ -190,6 +191,8 @@
   },
   "active": "873803ccf2e34510",
   "lastOpenFiles": [
+    ".ai_logs/AI_external_log_build.md",
+    "functional_codebase/POSTMAN_MANUAL_TESTS.md",
     "functional_codebase/tests/__pycache__/test_content_services.cpython-310-pytest-8.4.2.pyc",
     "functional_codebase/tests/__pycache__/test_content_repositories.cpython-310-pytest-8.4.2.pyc",
     "functional_codebase/tests/__pycache__/test_openapi_documentation.cpython-310-pytest-8.4.2.pyc",
@@ -201,11 +204,9 @@
     "functional_codebase/tests/test_content_services.py",
     "functional_codebase/alembic/versions/__pycache__/e903d6ff7eed_create_initial_application_schema.cpython-310.pyc",
     "functional_codebase/alembic/versions/__pycache__/20261120_2000_initial_migration_framework.cpython-310.pyc",
-    "functional_codebase/alembic/versions/__pycache__",
     ".ai_logs/AI_agent_history/agent_log_manual.md",
     "spec.md",
     ".pytest_cache/README.md",
-    ".ai_logs/AI_external_log_build.md",
     "AI_ref/Pydantic_Schema_Plan.md",
     "functional_codebase/.pytest_cache/README.md",
     "functional_codebase/TESTING.md",

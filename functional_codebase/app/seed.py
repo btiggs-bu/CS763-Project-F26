@@ -41,9 +41,15 @@ from app.models import (
 logger = logging.getLogger(__name__)
 
 SEED_USERS = (
-    ("rbpdb_seed_student", "rbpdb.seed.student@example.test", "Seed Student", RoleName.STUDENT),
-    ("rbpdb_seed_faculty", "rbpdb.seed.faculty@example.test", "Seed Faculty", RoleName.FACULTY),
-    ("rbpdb_seed_admin", "rbpdb.seed.admin@example.test", "Seed Admin", RoleName.ADMIN),
+    ("rbpdb_seed_student", "rbpdb.seed.student@example.com", "Seed Student", RoleName.STUDENT),
+    ("rbpdb_seed_faculty", "rbpdb.seed.faculty@example.com", "Seed Faculty", RoleName.FACULTY),
+    ("rbpdb_seed_admin", "rbpdb.seed.admin@example.com", "Seed Admin", RoleName.ADMIN),
+)
+SEED_USERNAMES = tuple(user[0] for user in SEED_USERS)
+LEGACY_SEED_USER_EMAILS = (
+    "rbpdb.seed.student@example.test",
+    "rbpdb.seed.faculty@example.test",
+    "rbpdb.seed.admin@example.test",
 )
 
 SEED_LAB_NAME = "RBPDB Seed Lab"
@@ -360,7 +366,11 @@ def seed_comments(
 
 
 def clean_seed_data(session: Session) -> None:
-    user_ids = select(User.user_id).where(User.email.in_(SEED_USER_EMAILS))
+    seed_user_filter = (
+        User.username.in_(SEED_USERNAMES)
+        | User.email.in_((*SEED_USER_EMAILS, *LEGACY_SEED_USER_EMAILS))
+    )
+    user_ids = select(User.user_id).where(seed_user_filter)
     for subtype, names in (
         (Project, SEED_PROJECT_NAMES),
         (Course, SEED_COURSE_NAMES),
@@ -383,7 +393,7 @@ def clean_seed_data(session: Session) -> None:
     )
     session.execute(
         delete(User)
-        .where(User.email.in_(SEED_USER_EMAILS))
+        .where(seed_user_filter)
         .execution_options(synchronize_session=False)
     )
     session.flush()

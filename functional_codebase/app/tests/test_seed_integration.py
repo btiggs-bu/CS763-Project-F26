@@ -1,6 +1,8 @@
 import pytest
+from fastapi.testclient import TestClient
 from sqlalchemy import func, select
 
+from app.main import app
 from app.db.database import SessionLocal
 from app.models import (
     Comment,
@@ -63,6 +65,16 @@ def test_seed_data_is_idempotent_and_resettable():
 
     populate_seed_data()
     assert _counts() == expected
+
+    with TestClient(app, raise_server_exceptions=False) as client:
+        response = client.get("/api/v1/users")
+    assert response.status_code == 200
+    seeded_emails = {user["email"] for user in response.json()["results"]}
+    assert seeded_emails == {
+        "rbpdb.seed.student@example.com",
+        "rbpdb.seed.faculty@example.com",
+        "rbpdb.seed.admin@example.com",
+    }
 
     populate_seed_data()
     assert _counts() == expected
