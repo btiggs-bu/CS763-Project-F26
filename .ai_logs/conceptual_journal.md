@@ -73,9 +73,35 @@
 
 \================================================================================ *Record every manual configuration test, integration check, dynamic execution verification (Postman, cURL loops), or tool scan triage loop handled completely by you by hand.*
 
-| Timestamp | Component Target | Testing/Auditing New Methodology | Verified Outcome / Discovered Defect |
-| :---- | :---- | :---- | :---- |
-| *\[2026-11-05\]* | *`POST /pools/allocate`* | *Executed manual Postman requests passing negative numeric quantities.* | *Failed Check: System accepted negative balance changes (CWE-1284 logic bug).* |
-| *\[2026-11-06\]* | *`sast-triage-report`* | *Triaged Semgrep output stream; isolated 2 false positives.* | *Success: Completed true vulnerability ledger mapping.* |
+| Timestamp        | Component Target                                                         | Testing/Auditing New Methodology                                  | Verified Outcome / Discovered Defect                              |
+| :--------------- | :----------------------------------------------------------------------- | :---------------------------------------------------------------- | :---------------------------------------------------------------- |
+| *\[2026-11-29\]* | *`GET /users`*                                                           | *Postman *                                                        | *Failed Check: Seed data email addresses failed email validation* |
+| *\[2026-11-29\]* | *`GET/POST /users`*                                                      | *Postman after fixing seed data*                                  | *Success*                                                         |
+| *\[2026-11-29\]* | *`GET/PATCH /users/{valid user_id}`*                                     | *Postman*                                                         | *Success*                                                         |
+| *\[2026-11-29\]* | *`GET/PATCH /users/{invalid user_id}`*                                   | *Postman*                                                         | *Success: Returned appropriate 404 error*                         |
+| *\[2026-11-29\]* | *`GET/POST /discussions/threads`*                                        | *Postman*                                                         | *Success*                                                         |
+| *\[2026-11-29\]* | *`POST /discussions/threads`*                                            | *Postman with invalid user or incorrect thread hierarchy in body* | *Success: Returned appropriate 422 error*                         |
+| *\[2026-11-29\]* | *`GET/PATCH /discussions/threads/{thread_id}`*                           | *Postman*                                                         | *Success*                                                         |
+| *\[2026-11-29\]* | *`PATCH /discussions/threads/{thread_id}`*                               | *Postman with invalid update data*                                | *Success: Returned appropriate 422 error*                         |
+| *\[2026-11-29\]* | *`GET/POST /discussions/posts`*                                          | *Postman*                                                         | *Success*                                                         |
+| *\[2026-11-29\]* | *`POST /discussions/posts`*                                              | *Postman with invalid user or thread in body*                     | *Success: Returned appropriate 422 error*                         |
+| *\[2026-11-29\]* | *`GET/PATCH /discussions/posts/{post_id}`*                               | *Postman*                                                         | *Success*                                                         |
+| *\[2026-11-29\]* | *`PATCH /discussions/posts/{post_id}`*                                   | *Postman with invalid update data*                                | *Success: Returned appropriate 422 error*                         |
+| *\[2026-11-29\]* | *`PATCH /discussions/posts/{post_id}/report`*                            | *Postman*                                                         | *Success*                                                         |
+| *\[2026-11-29\]* | *`PATCH /discussions/posts/{post_id}/moderation`*                        | *Postman*                                                         | *Success*                                                         |
+| *\[2026-11-29\]* | *`PATCH /discussions/posts/{post_id}/moderation`*                        | *Postman with invalid post id*                                    | *Success: Returned appropriate 404 error*                         |
+| *\[2026-11-29\]* | *`GET/POST /discussions/posts/{post_id}/comments`*                       | *Postman*                                                         | *Success*                                                         |
+| *\[2026-11-29\]* | *`POST /discussions/posts/{post_id}/comments`*                           | *Postman with invalid user, post, or parent comment in body*      | *Success: Returned appropriate 422 error*                         |
+| *\[2026-11-29\]* | *`GET/PATCH /discussions/posts/{post_id}/comments/{commment_id}`*        | *Postman*                                                         | *Success*                                                         |
+| *\[2026-11-29\]* | *`PATCH /discussions/posts/{post_id}/comments/{commment_id}`*            | *Postman with invalid update data*                                | *Success: Returned appropriate 422 error*                         |
+| *\[2026-11-29\]* | *`PATCH /discussions/posts/{post_id}/comments/{commment_id}/report`*     | *Postman*                                                         | *Success*                                                         |
+| *\[2026-11-29\]* | *`PATCH /discussions/posts/{post_id}/comments/{commment_id}/moderation`* | *Postman*                                                         | *Success*                                                         |
+| *\[2026-11-29\]* | *`PATCH /discussions/posts/{post_id}/comments/{commment_id}/moderation`* | *Postman with invalid post id*                                    | *Success: Returned appropriate 404 error*                         |
+| *\[2026-11-30\]* | *`GET /discussions/scopes/{scope_type}/{thread_id}/timeline`*            | *Postman*                                                         | *Success*                                                         |
+| *\[2026-11-30\]* | *`GET /discussions/scopes/{scope_type}/{thread_id}/timeline`*            | *Postman with invalid scope type or thread id*                    | *Success: Returned appropriate error*                             |
+| *\[2026-11-30\]* | *`DELETE /users/{user_id}`*                                              | *Postman*                                                         | *Success: soft delete, closed cascading posts and comments*       |
+| *\[2026-11-30\]* | *`DELETE /discussions/threads/{thread_id}`*                              | *Postman*                                                         | *Success: cascading delete of dependent assets*                   |
+| *\[2026-11-30\]* | *`DELETE /discussions/posts/{post_id}`*                                  | *Postman*                                                         | *Success: cascading delete of dependent assets*                   |
+| *\[2026-11-30\]* | *`DELETE /discussions/comments/{comment_id}`*                            | *Postman*                                                         | *Success: cascading delete of dependent assets*                   |
 
 &nbsp;
