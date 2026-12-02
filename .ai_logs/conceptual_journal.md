@@ -12,8 +12,6 @@
 
 ### 1.1 AI Tool & Engine Deployments
 
-*Identify all autonomous developer agents, conversational LLMs, inline assistants, or documentation tools utilized during this project milestone.*
-
 | Tool Context        | Framework / Platform Name & Version                      | Underlying LLM Brain Model String                                                       | Operational Setting / Access Mode                |
 | :------------------ | :------------------------------------------------------- | :-------------------------------------------------------------------------------------- | :----------------------------------------------- |
 | **Code Generation** | GitHub Copilot - VSCode Interface (VSCode version 1.146) | Copilot Fusion \| Standard (Claude Sonnet 5.5, Claude Opus 5.5, GPT-6 Sol, GPT-6 Astra) | Agent, Interactive, Manual Permissions (Default) |
@@ -21,9 +19,8 @@
 
 ### 1.2 Verification Telemetry Access Checklist
 
-- [ ] Primary Auto-Extracted Session Logs / Appendices Saved to `/.ai_logs/` directory  
-- [ ] External Chat Cloud Share Link 1 (If applicable): \[Insert URL Here\]  
-- [ ] External Chat Cloud Share Link 2 (If applicable): \[Insert URL Here\]
+- [x] Primary Auto-Extracted Session Logs / Appendices Saved to `/.ai_logs/` directory  
+- [x] External Chat Documented in .ai_logs\AI_agent_history\agent_log_manual.md
 
 \================================================================================
 
@@ -31,23 +28,22 @@
 
 \================================================================================
 
-### 2.1 The Architectural Flow (How You Understand the Code)
+### 2.1 The Architectural Flow
 
-*Provide a rigorous, detailed architectural breakdown explaining the data path your AI tool generated for your core routes (e.g., /api/v1/assets/pools/allocate). Describe how an incoming HTTP request payload is captured by your framework, parsed by your middleware, processed via database queries, and safely closed or rolled back inside your transaction engine. State what design patterns (Repository, MVC, Singleton, etc.) the AI decided to adopt.*
+>Requests are routed by FastAPI to the appropriate router in `main.py`. If there is a request body, it is validated against its Pydantic schema. It is then resolved via the service layer (e.g. using `services/posts.py` for a post), which depends on `get_db`. That dependency creates a SQLAlchemy session to translate Python code into database operations. The service layer also handles application logic (such as restricting which users can make posts in a certain thread). Within that session, any changes to the database are handled using `write_transaction` in `persistence.py`. `write_transaction` uses the repository layer (e.g. `repositories/posts.py` and `repositories/tags.py` to create a post and add tags) to update the database. Finally, for the response, the appropriate data is retrieved via the repository layer, serialized using its Pydantic read schema, and returned as the FastAPI response.  `get_db` closes the SQLAlchemy session or rolls it back in the event of integrity errors.
 
-> **\[STUDENT ARCHITECTURAL BREAKDOWN TEXT HERE\]**
+### 2.2 Defensive Edge-Case Evaluation
 
-### 2.2 Defensive Edge-Case Evaluation (Line-by-Line Code Review)
+> The assignment 2 iteration of this project does not have authentication or a way to log in as a certain user, the user creating a thread/post/comment is simply determined by which user ID is included in the post body. I did not realize initially that authentication was within scope for this portion of the project and thus directed the AI away from implementing a login feature or token authorization, and time constraints prevent me from implementing this before moving to the secure codebase of assignment 3. Because there is no authentication at all, this defensive evaluation will be quite limited. However, there are a few things I noticed as issues.
 
-*Perform a line-by-line human audit of the generated source code. Identify where the AI tool completely failed to account for edge cases, unusual boundaries, or unexpected system properties prior to running your pipeline scanners. (e.g., What happens if an integer balance value scales to a negative integer? How does the routing loop handle an invalid JSON payload sequence?)*
+- Input types are validated against their Pydantic schemas, but are not sanitized beyond that. Any input type that allows things such as script tags can be accepted into the database and returned in API responses.
+- Error messages can sometimes return information that could potentially aid an attacker. For example, when posting a new user with an existing email address or username, the API responds that the email or username is already in use. There is no login function yet, but knowing used emails or usernames makes it significantly easier for an attacker to access another user's account.
+- The AI did not incorporate any rate limiting for API use, which could lead to potential DOS attacks or unrestricted spam posting. Unrestricted spam could also exceed database storage limits or increase the cost of hosting the database.
+- This is more a design flaw of my own as I was the one that designed the response structures in `spec.md`, but returning information like user IDs when retrieving threads, posts and comments rather than usernames or display names means attackers can identify and use these IDs to forge requests from other users, potentially with higher privileges.
 
-> **\[STUDENT CODE REVIEW & SYSTEM TELEMETRY TEXT HERE\]**
+### 2.3 The AI Agent's "Security Sins"
 
-### 2.3 The AI Agent's "Security Sins" (Evaluating Code Deficiencies)
-
-*Reflect on the prompt sequence fed to your generation tool. Evaluate why it naturally generated insecure code under your happy-path functional prompt constraints. Detail what security shortcuts the model attempted to take to make the feature execute quickly, and analyze how easily it fell into standard vulnerability traps like BOLA/IDOR, Race Conditions, or input injection.*
-
-> **\[STUDENT MODEL BIAS & CRITIQUE TEXT HERE\]**
+> I think one of the biggest contributing factors in why the AI did not address certain security issues is the scope that I established in my prompts. I broke my happy-path direction down into several discrete steps, and often instructed the AI not to go any further than the step I gave it on its own. I attempted to give each prompt enough specificity and guidelines that the agent would design what I was looking for the first time without getting confused or needing much revision or manual refactoring, but in doing so I was restraining the agent from implementing anything outside of my expectations, and security measures were deliberately excluded from those expectations.
 
 \================================================================================
 

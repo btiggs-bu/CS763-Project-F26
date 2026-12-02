@@ -205,6 +205,8 @@
   },
   "active": "873803ccf2e34510",
   "lastOpenFiles": [
+    ".ai_logs/AI_agent_history/chat_documentation.md",
+    ".ai_logs/AI_agent_history/chat_documentation.json",
     "functional_codebase/POSTMAN_MANUAL_TESTS.md",
     ".ai_logs/conceptual_journal.md",
     ".ai_logs/AI_external_log_build.md",
@@ -218,7 +220,6 @@
     "functional_codebase/tests/test_content_repositories.py",
     "functional_codebase/tests/test_content_services.py",
     "functional_codebase/alembic/versions/__pycache__/e903d6ff7eed_create_initial_application_schema.cpython-310.pyc",
-    "functional_codebase/alembic/versions/__pycache__/20261120_2000_initial_migration_framework.cpython-310.pyc",
     ".ai_logs/AI_agent_history/agent_log_manual.md",
     "spec.md",
     ".pytest_cache/README.md",
@@ -239,7 +240,6 @@
     ".ai_logs/AI_external_log_spec.md",
     "Agent_environment.md",
     ".ai_logs/AI_agent_log.md",
-    ".ai_logs/assignment_1/Prompt_test_log_assignment1.md",
-    ".ai_logs/assignment_1/AI_log_assignment1.md"
+    ".ai_logs/assignment_1/Prompt_test_log_assignment1.md"
   ]
 }
