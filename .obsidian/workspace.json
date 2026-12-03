@@ -205,6 +205,9 @@
   },
   "active": "873803ccf2e34510",
   "lastOpenFiles": [
+    "PA2_security_scans/trivy-results.sarif",
+    "PA2_security_scans/semgrep.sarif",
+    "PA2_security_scans",
     ".ai_logs/AI_agent_history/chat_documentation.md",
     ".ai_logs/AI_agent_history/chat_documentation.json",
     "functional_codebase/POSTMAN_MANUAL_TESTS.md",
@@ -218,8 +221,6 @@
     "functional_codebase/tests/test_openapi_documentation.py",
     "functional_codebase/app/api/openapi_examples.py",
     "functional_codebase/tests/test_content_repositories.py",
-    "functional_codebase/tests/test_content_services.py",
-    "functional_codebase/alembic/versions/__pycache__/e903d6ff7eed_create_initial_application_schema.cpython-310.pyc",
     ".ai_logs/AI_agent_history/agent_log_manual.md",
     "spec.md",
     ".pytest_cache/README.md",
@@ -239,7 +240,6 @@
     "assignment_1_code/Agent_environment.md",
     ".ai_logs/AI_external_log_spec.md",
     "Agent_environment.md",
-    ".ai_logs/AI_agent_log.md",
-    ".ai_logs/assignment_1/Prompt_test_log_assignment1.md"
+    ".ai_logs/AI_agent_log.md"
   ]
 }
