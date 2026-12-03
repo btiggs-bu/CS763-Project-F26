@@ -100,12 +100,12 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
         with:
           name: semgrep-scan-results
-          path: semgrep-results.sarif
+          path: functional_codebase/semgrep-results.sarif
 
       - name: Upload SARIF file for GitHub Advanced Security
         uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 #v4.39.3
         with:
-          sarif_file: semgrep.sarif
+          sarif_file: functional_codebase/semgrep.sarif
         if: always() # Upload results even if vulnerabilities are found
 
   sonarqube:
@@ -162,10 +162,10 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 #v7.0.2
         with:
           name: trivy-scan-results
-          path: trivy-results.sarif
+          path: functional_codebase/trivy-results.sarif
 
       - name: Upload Trivy scan results to GitHub Security tab
         uses: github/codeql-action/upload-sarif@33d7b85da1a04171e211befe2c739303b9a4c066 #v4.39.3
         with:
-          sarif_file: 'trivy-results.sarif'
+          sarif_file: 'functional_codebase/trivy-results.sarif'
         if: always() # Upload results even if vulnerabilities are found
