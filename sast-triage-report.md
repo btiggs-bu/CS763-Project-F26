@@ -1,7 +1,7 @@
 # SAST Triage Report
 
 **Review date:** 2026-12-03 | **Inputs:** `PA2_security_scans/semgrep.sarif`, `PA2_security_scans/sonarqube_issues.csv`
-**AI Contribution:** 75%, Initial draft created by GitHub Copilot, followed by manual re-organization and validation of issues and CWE assignment.
+**AI Contribution:** 75%, Initial draft created by GitHub Copilot, followed by manual re-organization and validation of issues and CWE assignment. AI history for this document and `security-analysis.md` logged in `chat_security.json` and summarized in [[chat_security]].md.
 ## Summary
 
 This triage report highlights 4 validated scan results, one originating from Semgrep and three from SonarQube. Four additional Semgrep findings were reported but have been confirmed false positives, which are documented and explained at the end of the report. The SonarQube raw input also includes scans outside of the `functional_codebase/` directory that have since been marked CLOSED/FIXED after fixing the scope of the scan, and these have been excluded from the report along with one code smell unrelated to security vulnerabilities.

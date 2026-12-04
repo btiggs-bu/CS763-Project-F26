@@ -190,9 +190,14 @@
   },
   "active": "873803ccf2e34510",
   "lastOpenFiles": [
-    "sast-triage-report.md",
-    "sast-triage-report (generated).md",
+    "functional_codebase/Dockerfile.md",
     ".ai_logs/conceptual_journal.md",
+    "security-analysis.md",
+    "security-analysis (generated).md",
+    "sast-triage-report.md",
+    ".ai_logs/AI_agent_history/chat_security.md",
+    ".ai_logs/AI_agent_history/chat_security.json",
+    "sast-triage-report (generated).md",
     "PA2_security_scans/sonarqube_issues.csv",
     "PA2_security_scans/trivy-results.sarif",
     "PA2_security_scans/semgrep.sarif",
@@ -206,7 +211,6 @@
     "functional_codebase/tests/__pycache__/test_openapi_documentation.cpython-310-pytest-8.4.2.pyc",
     "functional_codebase/app/api/__pycache__/openapi_examples.cpython-310.pyc",
     "README.md",
-    "functional_codebase/tests/test_openapi_documentation.py",
     ".ai_logs/AI_agent_history/agent_log_manual.md",
     "spec.md",
     ".pytest_cache/README.md",
@@ -221,10 +225,6 @@
     ".ai_logs/AI_agent_history/chat.md",
     ".ai_logs/AI_agent_history/copilot-2026-11-19-untitled_session.md",
     ".ai_logs/AI_agent_history/copilot_export_diagnostics_2026-11-19T01-19-07-942Z.md",
-    "copilot_exports/copilot_export_diagnostics_2026-11-19T00-35-39-009Z.md",
-    ".ai_logs/AI_agent_history/copilot_export_diagnostics_2026-11-19T00-28-34-963Z.md",
-    "assignment_1_code/Agent_environment.md",
-    ".ai_logs/AI_external_log_spec.md",
-    "Agent_environment.md"
+    "copilot_exports/copilot_export_diagnostics_2026-11-19T00-35-39-009Z.md"
   ]
 }
