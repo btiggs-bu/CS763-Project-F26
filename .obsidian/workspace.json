@@ -6,6 +6,28 @@
       {
         "id": "0e788f8bef464381",
         "type": "tabs",
+        "dimension": 61.08949416342413,
+        "children": [
+          {
+            "id": "85456993846ba89f",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "prompt-architecture.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "prompt-architecture"
+            }
+          }
+        ]
+      },
+      {
+        "id": "9133e6fa2862ce81",
+        "type": "tabs",
+        "dimension": 38.91050583657588,
         "children": [
           {
             "id": "873803ccf2e34510",
@@ -13,15 +35,44 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": ".ai_logs/conceptual_journal.md",
+                "file": ".ai_logs/AI_agent_history/assignment_2/conceptual_journal.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
               "title": "conceptual_journal"
             }
+          },
+          {
+            "id": "16ce1b69089930dd",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "sast-triage-report.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "sast-triage-report"
+            }
+          },
+          {
+            "id": "29fdccf5d6731616",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "security-analysis.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "security-analysis"
+            }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -83,7 +134,8 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200
+    "width": 200,
+    "collapsed": true
   },
   "right": {
     "id": "8709a0b2bbdefe07",
@@ -188,13 +240,18 @@
       "bases:Create new base": false
     }
   },
-  "active": "873803ccf2e34510",
+  "active": "29fdccf5d6731616",
   "lastOpenFiles": [
+    "cross_service_remediation_analysis.md",
+    "cross_service_remediation_analysis_template.md",
+    "security_remediation_journal.md",
+    "sast-triage-report.md",
+    "prompt-architecture.md",
+    ".ai_logs/AI_agent_history/assignment_2/conceptual_journal.md",
     "functional_codebase/Dockerfile.md",
     ".ai_logs/conceptual_journal.md",
     "security-analysis.md",
     "security-analysis (generated).md",
-    "sast-triage-report.md",
     ".ai_logs/AI_agent_history/chat_security.md",
     ".ai_logs/AI_agent_history/chat_security.json",
     "sast-triage-report (generated).md",
@@ -220,11 +277,6 @@
     "functional_codebase/SEEDING.md",
     "functional-codebase/SEEDING.md",
     "AI_ref/ERD.md",
-    "AI_ref/Database_Schema_Plan.md",
-    ".ai_logs/AI_agent_history/copilot-2026-11-21-untitled_session.md",
-    ".ai_logs/AI_agent_history/chat.md",
-    ".ai_logs/AI_agent_history/copilot-2026-11-19-untitled_session.md",
-    ".ai_logs/AI_agent_history/copilot_export_diagnostics_2026-11-19T01-19-07-942Z.md",
-    "copilot_exports/copilot_export_diagnostics_2026-11-19T00-35-39-009Z.md"
+    "AI_ref/Database_Schema_Plan.md"
   ]
 }
