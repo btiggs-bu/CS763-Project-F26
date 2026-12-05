@@ -21,6 +21,7 @@ from app.models.enums import (
     ModerationStatus,
     PostRestrictionLevel,
     PostType,
+    RoleName,
 )
 from app.seed import (
     populate_seed_data,
@@ -65,6 +66,12 @@ def test_seed_data_is_idempotent_and_resettable():
 
     populate_seed_data()
     assert _counts() == expected
+    with SessionLocal() as session:
+        assert {role.role_name for role in session.scalars(select(Role))} == {
+            RoleName.STUDENT,
+            RoleName.FACULTY_INSTRUCTOR,
+            RoleName.ADMIN,
+        }
 
     with TestClient(app, raise_server_exceptions=False) as client:
         response = client.get("/api/v1/users")

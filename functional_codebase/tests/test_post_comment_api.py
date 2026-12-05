@@ -338,7 +338,11 @@ def test_post_and_comment_restrictions_and_announcement_role(api_context) -> Non
     client, _ = api_context
     owner = _create_user(client, "restricted-owner")
     other_student = _create_user(client, "restricted-other")
-    faculty = _create_user(client, "restricted-faculty", "faculty")
+    faculty_instructor = _create_user(
+        client,
+        "restricted-faculty-instructor",
+        "faculty_instructor",
+    )
     thread = _create_thread(
         client,
         owner["user_id"],
@@ -369,19 +373,19 @@ def test_post_and_comment_restrictions_and_announcement_role(api_context) -> Non
     )
     assert student_announcement.status_code == 403
 
-    faculty_post = client.post(
+    faculty_instructor_post = client.post(
         "/api/v1/discussions/posts",
         json={
             "post_type": "announcement",
-            "user_id": faculty["user_id"],
+            "user_id": faculty_instructor["user_id"],
             "thread_id": thread["thread_id"],
             "title": "Faculty announcement",
             "content": "Faculty can post here.",
             "restriction_level": "restricted",
         },
     )
-    assert faculty_post.status_code == 201
-    post_id = faculty_post.json()["post_id"]
+    assert faculty_instructor_post.status_code == 201
+    post_id = faculty_instructor_post.json()["post_id"]
 
     denied_comment = client.post(
         f"/api/v1/discussions/posts/{post_id}/comments",
@@ -396,7 +400,7 @@ def test_post_and_comment_restrictions_and_announcement_role(api_context) -> Non
         "/api/v1/discussions/posts",
         json={
             "post_type": "discussion",
-            "user_id": faculty["user_id"],
+            "user_id": faculty_instructor["user_id"],
             "thread_id": thread["thread_id"],
             "title": "Open override",
             "content": "Faculty may override the thread restriction.",

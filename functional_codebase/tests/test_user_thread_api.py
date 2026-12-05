@@ -71,12 +71,12 @@ def test_user_crud_duplicate_checks_role_filters_and_soft_delete(api_context) ->
         json={
             "email": "updated@example.edu",
             "display_name": "Updated Researcher",
-            "roles": ["faculty"],
+            "roles": ["faculty_instructor"],
         },
     )
     assert update.status_code == 200
     assert update.json()["email"] == "updated@example.edu"
-    assert update.json()["roles"] == ["faculty"]
+    assert update.json()["roles"] == ["faculty_instructor"]
     assert update.json()["updated_at"] != user["updated_at"]
 
     duplicate_email = client.patch(
@@ -86,21 +86,26 @@ def test_user_crud_duplicate_checks_role_filters_and_soft_delete(api_context) ->
     assert duplicate_email.status_code == 409
 
     with session_factory() as session:
-        faculty_role_id = session.scalar(
-            select(Role.role_id).where(Role.role_name == RoleName.FACULTY)
+        faculty_instructor_role_id = session.scalar(
+            select(Role.role_id).where(
+                Role.role_name == RoleName.FACULTY_INSTRUCTOR
+            )
         )
     filtered_users = client.get(
         "/api/v1/users",
-        params={"role_id": faculty_role_id},
+        params={"role_id": faculty_instructor_role_id},
     )
     assert filtered_users.status_code == 200
     assert [item["user_id"] for item in filtered_users.json()["results"]] == [user_id]
-    keep_faculty_role = client.patch(
+    keep_faculty_instructor_role = client.patch(
         f"/api/v1/users/{user_id}",
-        json={"roles": ["faculty", "student"]},
+        json={"roles": ["faculty_instructor", "student"]},
     )
-    assert keep_faculty_role.status_code == 200
-    assert set(keep_faculty_role.json()["roles"]) == {"faculty", "student"}
+    assert keep_faculty_instructor_role.status_code == 200
+    assert set(keep_faculty_instructor_role.json()["roles"]) == {
+        "faculty_instructor",
+        "student",
+    }
     reset_roles = client.patch(
         f"/api/v1/users/{user_id}",
         json={"roles": []},

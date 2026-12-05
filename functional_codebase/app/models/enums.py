@@ -12,7 +12,7 @@ from enum import Enum
 
 class RoleName(str, Enum):
     STUDENT = "student"
-    FACULTY = "faculty"
+    FACULTY_INSTRUCTOR = "faculty_instructor"
     ADMIN = "admin"
 
 

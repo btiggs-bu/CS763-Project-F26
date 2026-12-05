@@ -32,7 +32,7 @@ def session_factory() -> Iterator[sessionmaker[Session]]:
         session.add_all(
             [
                 Role(role_name=RoleName.STUDENT),
-                Role(role_name=RoleName.FACULTY),
+                Role(role_name=RoleName.FACULTY_INSTRUCTOR),
                 Role(role_name=RoleName.ADMIN),
             ]
         )

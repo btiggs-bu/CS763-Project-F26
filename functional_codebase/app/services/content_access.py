@@ -16,7 +16,7 @@ from app.models.user import User
 
 def has_staff_role(user: User) -> bool:
     roles = {role.role_name for role in user.roles}
-    return RoleName.FACULTY in roles or RoleName.ADMIN in roles
+    return RoleName.FACULTY_INSTRUCTOR in roles or RoleName.ADMIN in roles
 
 
 def require_content_access(
@@ -30,7 +30,11 @@ def require_content_access(
     if restriction_level == ThreadRestrictionLevel.CLOSED:
         if RoleName.ADMIN in roles:
             return
-    elif is_thread_member or RoleName.FACULTY in roles or RoleName.ADMIN in roles:
+    elif (
+        is_thread_member
+        or RoleName.FACULTY_INSTRUCTOR in roles
+        or RoleName.ADMIN in roles
+    ):
         return
     raise HTTPException(
         status_code=status.HTTP_403_FORBIDDEN,

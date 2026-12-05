@@ -75,6 +75,13 @@ def test_user_schemas_validate_fields_and_partial_updates() -> None:
             username="researcher",
             email="reader@example.edu",
             display_name="Researcher",
+            roles=["faculty"],
+        )
+    with pytest.raises(ValidationError):
+        UserCreate(
+            username="researcher",
+            email="reader@example.edu",
+            display_name="Researcher",
             roles=["student", "student"],
         )
 

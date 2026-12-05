@@ -1,11 +1,14 @@
+import importlib.util
 import re
 from pathlib import Path
+from uuid import uuid4
 
 import pytest
 from alembic import command
 from alembic.autogenerate import compare_metadata
 from alembic.config import Config
 from alembic.migration import MigrationContext
+from alembic.operations import Operations
 from sqlalchemy import (
     CheckConstraint,
     Column,
@@ -66,7 +69,10 @@ EXPECTED_FOREIGN_KEYS = {
 
 EXPECTED_CHECKS = {
     "roles": {
-        "ck_roles_role_name": ("enum", ("student", "faculty", "admin")),
+        "ck_roles_role_name": (
+            "enum",
+            ("student", "faculty_instructor", "admin"),
+        ),
     },
     "users": {
         "ck_users_username_length": ("length", "username", 3, 50),
@@ -293,7 +299,7 @@ def test_migration_matches_erd_and_model_metadata(database_engine):
 
     with database_engine.connect() as connection:
         assert connection.scalar(text("SELECT version_num FROM alembic_version")) == (
-            "e903d6ff7eed"
+            "20261205_1743"
         )
         triggers = set(
             connection.execute(
@@ -333,3 +339,65 @@ def test_alembic_autogenerate_detects_metadata_changes(database_engine):
         )
     finally:
         Base.metadata.remove(probe)
+
+
+def test_faculty_role_migration_updates_existing_rows(database_engine):
+    migration_path = (
+        Path(__file__).resolve().parents[2]
+        / "alembic"
+        / "versions"
+        / "20261205_1743_rename_faculty_role.py"
+    )
+    migration_spec = importlib.util.spec_from_file_location(
+        "rename_faculty_role_migration",
+        migration_path,
+    )
+    assert migration_spec is not None
+    assert migration_spec.loader is not None
+    migration = importlib.util.module_from_spec(migration_spec)
+    migration_spec.loader.exec_module(migration)
+
+    schema_name = f"role_migration_{uuid4().hex}"
+    with database_engine.connect() as connection:
+        transaction = connection.begin()
+        try:
+            connection.exec_driver_sql(f'CREATE SCHEMA "{schema_name}"')
+            connection.exec_driver_sql(
+                f'SET LOCAL search_path TO "{schema_name}"'
+            )
+            connection.exec_driver_sql(
+                """
+                CREATE TABLE roles (
+                    role_id integer PRIMARY KEY,
+                    role_name varchar(16) NOT NULL UNIQUE,
+                    CONSTRAINT ck_roles_role_name
+                        CHECK (role_name IN ('student', 'faculty', 'admin'))
+                )
+                """
+            )
+            connection.exec_driver_sql(
+                "INSERT INTO roles (role_id, role_name) VALUES (1, 'faculty')"
+            )
+
+            with Operations.context(MigrationContext.configure(connection)):
+                migration.upgrade()
+
+            role = connection.execute(
+                text("SELECT role_name FROM roles WHERE role_id = 1")
+            ).scalar_one()
+            role_column = next(
+                column
+                for column in inspect(connection).get_columns("roles")
+                if column["name"] == "role_name"
+            )
+            assert role == "faculty_instructor"
+            assert role_column["type"].length == 18
+
+            with Operations.context(MigrationContext.configure(connection)):
+                migration.downgrade()
+
+            assert connection.execute(
+                text("SELECT role_name FROM roles WHERE role_id = 1")
+            ).scalar_one() == "faculty"
+        finally:
+            transaction.rollback()

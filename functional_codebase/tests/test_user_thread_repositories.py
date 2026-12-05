@@ -17,7 +17,7 @@ def test_repositories_load_and_filter_user_thread_associations(
 ) -> None:
     with session_factory() as session:
         roles = RoleRepository(session).get_by_names(
-            [RoleName.STUDENT, RoleName.FACULTY]
+            [RoleName.STUDENT, RoleName.FACULTY_INSTRUCTOR]
         )
         roles_by_name = {role.role_name: role for role in roles}
         users = UserRepository(session)
@@ -25,7 +25,7 @@ def test_repositories_load_and_filter_user_thread_associations(
             username="repository_owner",
             email="repository_owner@example.edu",
             display_name="Owner",
-            roles=[roles_by_name[RoleName.FACULTY]],
+            roles=[roles_by_name[RoleName.FACULTY_INSTRUCTOR]],
         )
         member = users.create(
             username="repository_member",

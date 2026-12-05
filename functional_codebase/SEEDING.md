@@ -2,7 +2,7 @@
 
 The seed command creates a small, repeatable fixture set for API testing:
 
-- The `student`, `faculty`, and `admin` roles.
+- The `student`, `faculty_instructor`, and `admin` roles.
 - One user per role.
 - One lab, two courses, and two projects, arranged Lab → Course → Project.
 - Three tags associated with threads and posts.

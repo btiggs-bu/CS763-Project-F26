@@ -85,7 +85,7 @@ class Role(Base):
     __tablename__ = "roles"
     __table_args__ = (
         CheckConstraint(
-            "role_name IN ('student', 'faculty', 'admin')",
+            "role_name IN ('student', 'faculty_instructor', 'admin')",
             name="ck_roles_role_name",
         ),
     )
@@ -99,7 +99,7 @@ class Role(Base):
             create_constraint=False,
             values_callable=lambda enum_cls: [member.value for member in enum_cls],
             validate_strings=True,
-            length=16,
+            length=18,
         ),
         nullable=False,
         unique=True,

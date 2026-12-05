@@ -33,9 +33,11 @@ def test_user_service_role_fallback_conflicts_and_soft_delete(
 
         updated = service.update_user(
             user.user_id,
-            UserUpdate(roles=["faculty"], display_name="Updated"),
+            UserUpdate(roles=["faculty_instructor"], display_name="Updated"),
         )
-        assert {role.role_name.value for role in updated.roles} == {"faculty"}
+        assert {role.role_name.value for role in updated.roles} == {
+            "faculty_instructor"
+        }
 
         service.delete_user(user.user_id)
         assert service.get_user(user.user_id).deleted_at is not None

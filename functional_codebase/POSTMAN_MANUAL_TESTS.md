@@ -5,8 +5,14 @@ checks, users, threads, posts, comments, and timelines.
 
 ## Before you start
 
-- Start the local stack from `functional_codebase` with
-  `docker compose up -d --build`.
+- From `functional_codebase`, rebuild and start the local stack, apply the
+  database migration, and populate the seed fixtures:
+  ```powershell
+  docker compose up -d --build
+  docker compose exec app alembic upgrade head
+  docker compose exec app python -m app.seed
+  ```
+- Confirm `GET http://localhost:8000/health/db` returns `200 OK`.
 - Open Postman and create an environment with `baseUrl` set to
   `http://localhost:8000`.
 - There is no authentication. The API accepts `user_id` values in request
@@ -73,10 +79,14 @@ The local API's Swagger UI is available at `{{baseUrl}}/docs`.
 - **Body:**
   ```json
   {
-    "display_name": "Postman Manual Test Updated"
+    "display_name": "Postman Manual Test Updated",
+    "roles": ["faculty_instructor"]
   }
   ```
-- **Expect:** `200 OK`, with the updated display name.
+- **Expect:** `200 OK`, with the updated display name and
+  `"roles": ["faculty_instructor"]`. This confirms the API accepts and persists
+  the renamed role. The assigned user can also create announcements and use
+  explicit post restriction overrides below.
 
 ### 7. Soft-delete a user
 
@@ -151,7 +161,7 @@ The local API's Swagger UI is available at `{{baseUrl}}/docs`.
 ### 13. List posts
 
 - **Request:**
-  `GET {{baseUrl}}/api/v1/discussions/posts?keyword=Postman&thread_id={{threadId}}&user_id={{userId}}&post_type=discussion&mod_status=active`
+  `GET {{baseUrl}}/api/v1/discussions/posts?keyword=Postman&thread_id={{threadId}}&user_id={{userId}}&post_type=announcement&mod_status=active`
 - **Expect:** `200 OK`; after creating the post below, `results` includes it.
 - Other supported filters: `tag_id`.
 
@@ -161,22 +171,25 @@ The local API's Swagger UI is available at `{{baseUrl}}/docs`.
 - **Body:**
   ```json
   {
-    "post_type": "discussion",
+    "post_type": "announcement",
     "user_id": {{userId}},
     "thread_id": {{threadId}},
-    "title": "Postman Manual Test",
-    "content": "A discussion created from Postman.",
+    "title": "Postman Manual Test Announcement",
+    "content": "An announcement created by a faculty_instructor from Postman.",
+    "restriction_level": "restricted",
     "tags": ["postman-manual"]
   }
   ```
 - **Expect:** `201 Created`, with a `post_id`, `mod_status` of `active`, and
-  the created tag.
+  the created tag and a `restriction_level` of `restricted`. This verifies the
+  `faculty_instructor` role permits announcements and explicit restriction
+  overrides.
 - **Post-response script:**
   ```javascript
   pm.environment.set("postId", pm.response.json().post_id);
   ```
 - `post_type` may be `discussion` or `announcement`. Announcements and
-  explicit restriction overrides require a faculty or admin user.
+  explicit restriction overrides require a `faculty_instructor` or admin user.
 
 ### 15. Get a post
 
@@ -195,7 +208,7 @@ The local API's Swagger UI is available at `{{baseUrl}}/docs`.
   ```
 - **Expect:** `200 OK`, with the updated content and a changed `updated_at`.
 - A student can update the title or content. Changing the restriction level
-  requires the post author to be faculty or admin.
+  requires the post author to have the `faculty_instructor` or admin role.
 
 ### 17. Report a post
 

@@ -42,7 +42,12 @@ logger = logging.getLogger(__name__)
 
 SEED_USERS = (
     ("rbpdb_seed_student", "rbpdb.seed.student@example.com", "Seed Student", RoleName.STUDENT),
-    ("rbpdb_seed_faculty", "rbpdb.seed.faculty@example.com", "Seed Faculty", RoleName.FACULTY),
+    (
+        "rbpdb_seed_faculty",
+        "rbpdb.seed.faculty@example.com",
+        "Seed Faculty",
+        RoleName.FACULTY_INSTRUCTOR,
+    ),
     ("rbpdb_seed_admin", "rbpdb.seed.admin@example.com", "Seed Admin", RoleName.ADMIN),
 )
 SEED_USERNAMES = tuple(user[0] for user in SEED_USERS)
