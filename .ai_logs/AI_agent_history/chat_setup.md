@@ -9,6 +9,7 @@
 - [Request 1](#request-1): within the `functional_codebase` directory, update the database and all relev...
 - [Request 2](#request-2): complete any setup that is needed for this change to be tested manually via p...
 - [Request 3](#request-3): #attachment:README.md #attachment:devsecops.yml I have added the token_issuer...
+- [Request 4](#request-4): ensure that the workflow does not log or expose issuer-keys in the build process
 
 ---
 
@@ -323,7 +324,7 @@ Updated [POSTMAN_MANUAL_TESTS.md](</D:/Downloads_D/Grad Stuff/CS763 (Secure Soft
 ---
 
 <a name="request-3"></a>
-## Request 3 [^](#table-of-contents) [<](#request-2) >
+## Request 3 [^](#table-of-contents) [<](#request-2) [>](#request-4)
 
 ### Participant
 
@@ -360,4 +361,48 @@ Added a workflow step in [devsecops.yml](</D:/Downloads_D/Grad Stuff/CS763 (Secu
 Validation: the workflow YAML parsed, the issuer image built, and a local container passed its health check and issued a token. Only `devsecops.yml` is modified.
 
 > *Response time: 80.82 seconds*
+> <br>*Model: agent-host-copilotcli:auto*
+
+---
+
+<a name="request-4"></a>
+## Request 4 [^](#table-of-contents) [<](#request-3) >
+
+### Participant
+
+ensure that the workflow does not log or expose issuer-keys in the build process
+
+### Assistant
+
+<details>
+  <summary>Used 1 references</summary>
+  <p>📄 file:devsecops.yml</p>
+</details>
+
+
+
+I’ll remove the container-log dump on startup failure and confirm the image build context copies only the issuer script, not runtime key files.
+<details>
+  <summary>Read **devsecops.yml**</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\.github\\workflows\\devsecops.yml",
+  "view_range": [
+    38,
+    75
+  ]
+}</p>
+</details>
+
+<details>
+  <summary>Read **Dockerfile**</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\token_issuer\\Dockerfile"
+}</p>
+</details>
+
+Removed `docker logs token-issuer` from the startup failure path and made the health probe discard its response body. Failures now log only a generic message.
+
+The key volume remains mounted at runtime and is not included in the Docker build context; the issuer Dockerfile copies only `mock_issuer.py`. Workflow YAML validation and `git diff --check` pass.
+
+> *Response time: 18.75 seconds*
 > <br>*Model: agent-host-copilotcli:auto*

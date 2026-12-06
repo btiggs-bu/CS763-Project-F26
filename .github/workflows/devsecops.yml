@@ -56,12 +56,12 @@ jobs:
             --env ALG=RS256 \
             cs763-token-issuer
           for attempt in {1..15}; do
-            if curl --fail --silent http://localhost:9000/health; then
+            if curl --fail --silent --output /dev/null http://localhost:9000/health; then
               exit 0
             fi
             sleep 2
           done
-          docker logs token-issuer
+          echo "Mock token issuer did not become healthy."
           exit 1
 
       - name: Set Up Python
