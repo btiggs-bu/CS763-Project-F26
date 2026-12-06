@@ -240,8 +240,15 @@
       "bases:Create new base": false
     }
   },
-  "active": "29fdccf5d6731616",
+  "active": "85456993846ba89f",
   "lastOpenFiles": [
+    "token_issuer/README.md",
+    "token_issuer/Dockerfile",
+    "token_issuer/mock_issuer.py",
+    "token_issuer",
+    ".ai_logs/AI_agent_history/chat_documentation.md",
+    ".ai_logs/AI_agent_history/chat_documentation.json",
+    "security-analysis.md",
     ".ai_logs/AI_agent_history/chat_setup.md",
     ".ai_logs/AI_agent_history/chat_setup.json",
     "functional_codebase/alembic/versions/__pycache__/20261205_1743_rename_faculty_role.cpython-310.pyc",
@@ -254,20 +261,14 @@
     ".ai_logs/AI_agent_history/assignment_2/conceptual_journal.md",
     "functional_codebase/Dockerfile.md",
     ".ai_logs/conceptual_journal.md",
-    "security-analysis.md",
     "security-analysis (generated).md",
     ".ai_logs/AI_agent_history/chat_security.md",
     ".ai_logs/AI_agent_history/chat_security.json",
     "sast-triage-report (generated).md",
     "PA2_security_scans/sonarqube_issues.csv",
     "PA2_security_scans/trivy-results.sarif",
-    "PA2_security_scans/semgrep.sarif",
-    "PA2_security_scans",
-    ".ai_logs/AI_agent_history/chat_documentation.md",
-    ".ai_logs/AI_agent_history/chat_documentation.json",
     "functional_codebase/POSTMAN_MANUAL_TESTS.md",
     ".ai_logs/AI_external_log_build.md",
-    "functional_codebase/tests/__pycache__/test_content_services.cpython-310-pytest-8.4.2.pyc",
     "README.md",
     ".ai_logs/AI_agent_history/agent_log_manual.md",
     "spec.md",
@@ -276,7 +277,6 @@
     "functional_codebase/.pytest_cache/README.md",
     "functional_codebase/TESTING.md",
     "functional_codebase/SEEDING.md",
-    "functional-codebase/SEEDING.md",
-    "AI_ref/ERD.md"
+    "functional-codebase/SEEDING.md"
   ]
 }

@@ -1,0 +1,320 @@
+{
+  "responderUsername": "GitHub Copilot",
+  "initialLocation": "panel",
+  "requests": [
+    {
+      "requestId": "request_34a332a2-6d8a-4dde-b78f-312dd44c837d",
+      "message": {
+        "parts": [
+          {
+            "range": {
+              "start": 0,
+              "endExclusive": 32
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 1,
+              "endLineNumber": 1,
+              "endColumn": 33
+            },
+            "text": "#attachment:security-analysis.md",
+            "id": "file:///d%3A/Downloads_D/Grad%20Stuff/CS763%20%28Secure%20Software%20Dev%29/GitHub/CS763-Project-F26/security-analysis.md",
+            "fullName": "security-analysis.md",
+            "isFile": true,
+            "isDirectory": false,
+            "isAttachmentReference": true,
+            "promptTextOverride": "[security-analysis.md](file:///d%3A/Downloads_D/Grad%20Stuff/CS763%20%28Secure%20Software%20Dev%29/GitHub/CS763-Project-F26/security-analysis.md)",
+            "kind": "dynamic"
+          },
+          {
+            "range": {
+              "start": 32,
+              "endExclusive": 234
+            },
+            "editorRange": {
+              "startLineNumber": 1,
+              "startColumn": 33,
+              "endLineNumber": 1,
+              "endColumn": 235
+            },
+            "text": " identify the 3 highest priority STRIDE threats that should be addressed first. for each, provide their STRIDE category, DFD component, and give a one-line risk rationale as to why it must be addressed.",
+            "kind": "text"
+          }
+        ],
+        "text": "#attachment:security-analysis.md identify the 3 highest priority STRIDE threats that should be addressed first. for each, provide their STRIDE category, DFD component, and give a one-line risk rationale as to why it must be addressed."
+      },
+      "variableData": {
+        "variables": [
+          {
+            "kind": "file",
+            "value": {
+              "$mid": 1,
+              "fsPath": "d:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\security-analysis.md",
+              "_sep": 1,
+              "external": "file:///d%3A/Downloads_D/Grad%20Stuff/CS763%20%28Secure%20Software%20Dev%29/GitHub/CS763-Project-F26/security-analysis.md",
+              "path": "/d:/Downloads_D/Grad Stuff/CS763 (Secure Software Dev)/GitHub/CS763-Project-F26/security-analysis.md",
+              "scheme": "file"
+            },
+            "id": "file:///d%3A/Downloads_D/Grad%20Stuff/CS763%20%28Secure%20Software%20Dev%29/GitHub/CS763-Project-F26/security-analysis.md",
+            "name": "security-analysis.md"
+          }
+        ]
+      },
+      "response": [
+        {
+          "kind": "autoModeResolution",
+          "resolved": {
+            "id": "mai-code-2-flash",
+            "name": "mai-code-2-flash",
+            "reason": "Copilot Fusion selected MAI Code 2 Flash because it was the best choice out of the models available in your plan."
+          },
+          "fusion": true
+        },
+        {
+          "kind": "thinking",
+          "id": "afa746b1-8fad-4d41-b384-aa6a7671265b",
+          "value": "**Inspecting file details**\n\nI’m thinking that I need to inspect a file and search for specific details related to STRIDE, priority, and a table. It sounds like there are important elements to look into, so I’ll focus on those areas to gather the necessary information. I wonder what insights this will reveal and how it will help in understanding the contents or context. Let's go ahead and dive into it!",
+          "reasoningTimingSource": "provider",
+          "reasoningStartedAt": 1796512219454,
+          "reasoningDurationMs": 698,
+          "generatedTitle": "Inspecting file details"
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Read [](file:///d%3A/Downloads_D/Grad%20Stuff/CS763%20%28Secure%20Software%20Dev%29/GitHub/CS763-Project-F26/security-analysis.md)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Search for `STRIDE|Threat|Priority|highest|DFD`",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "toolSpecificData": {
+            "kind": "search"
+          },
+          "toolCallId": "call_rOJf3OgW7QuwNhDyahcqDqxc",
+          "toolId": "rg",
+          "summary": {
+            "kind": "search",
+            "queries": [
+              "STRIDE|Threat|Priority|highest|DFD"
+            ],
+            "searchKind": "text"
+          },
+          "startedAt": 1796512220158,
+          "completedAt": 1796512220299
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Read [](file:///d%3A/Downloads_D/Grad%20Stuff/CS763%20%28Secure%20Software%20Dev%29/GitHub/CS763-Project-F26/security-analysis.md)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///d%3A/Downloads_D/Grad%20Stuff/CS763%20%28Secure%20Software%20Dev%29/GitHub/CS763-Project-F26/security-analysis.md), lines 1 to 220",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "resultDetails": {
+            "input": "{\n  \"path\": \"D:\\\\Downloads_D\\\\Grad Stuff\\\\CS763 (Secure Software Dev)\\\\GitHub\\\\CS763-Project-F26\\\\security-analysis.md\",\n  \"view_range\": [\n    1,\n    220\n  ]\n}",
+            "inputLanguage": "json",
+            "output": [
+              {
+                "type": "embed",
+                "value": "\ndiff --git a/D:/Downloads_D/Grad Stuff/CS763 (Secure Software Dev)/GitHub/CS763-Project-F26/security-analysis.md b/D:/Downloads_D/Grad Stuff/CS763 (Secure Software Dev)/GitHub/CS763-Project-F26/security-analysis.md\nindex 0000000..0000000 100644\n--- a/D:/Downloads_D/Grad Stuff/CS763 (Secure Software Dev)/GitHub/CS763-Project-F26/security-analysis.md\n+++ b/D:/Downloads_D/Grad Stuff/CS763 (Secure Software Dev)/GitHub/CS763-Project-F26/security-analysis.md\n@@ -1,220 +1,220 @@\n # Security Analysis\n \n **Review date:** 2026-12-03\n **AI Contribution:** 90%. Initial draft created by GitHub Copilot. After manual review and validation, generated document is largely sound and required few edits. Initial prompt included summary of my own observations on security flaws, so I did not find much in the way of holes in the analysis that needed to be filled manually. Main manual edit was specifying that posts are required to support rich HTML and thus must be handled differently than other fields that can be restricted to plain text. AI history for this document and `sast-triage-report.md` logged in `chat_security.json` and summarized in [[chat_security]].md.\n \n ## Summary\n \n The current implementation is a pre-authentication application, not safe to expose to untrusted users. FastAPI registers the business routers without an authentication dependency or middleware ([app/main.py](functional_codebase/app/main.py#L20)). The API also accepts caller-selected user IDs and roles, permits state changes by object ID without an authenticated actor, and serves content without consistently enforcing the modeled restriction levels.\n \n The highest-priority risks are:\n \n 1. **Critical — no authentication/authorization:** callers can impersonate users, assign `faculty`/`admin` roles, mutate other users' content, and invoke moderation functions.\n 2. **High — direct database exposure and excessive privilege:** Compose publishes PostgreSQL on host port 5432, uses development defaults, and uses the same configured database user for the app and database initialization.\n 3. **High — information disclosure:** anonymous users can enumerate users and retrieve user emails, content, identifiers, moderation state, and content intended to be restricted.\n 4. **High — availability and abuse:** there is no application rate limit; list/search/timeline/export queries materialize all matching records; Compose has no resource limits.\n 5. **Medium — deployment and supply-chain hardening:** the app runs as root, HTTP is directly published, dependency ranges and image tags are mutable, and source-package build steps can run during installation.\n \n Pydantic validation and SQLAlchemy parameterization provide useful protections against malformed data and SQL injection, but do not provide authentication, authorization, context-sensitive output encoding, request throttling, or deployment isolation. Stored strings that look like HTML are not by themselves a confirmed XSS vulnerability in this API: JSON and plain-text responses do not render them as HTML. They become an XSS risk if an in-scope or downstream browser client inserts them into an HTML context unsafely.\n \n This is a static, source-based threat analysis. Compose exposure and operational behavior are inferred from configuration; no live deployment, exploit, load, or penetration testing was performed.\n \n ## Security Requirements\n \n These are the defensive baseline for any deployment beyond a trusted local development environment.\n \n | ID    | Requirement                                                                                                                                                                                                           |\n | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n | SR-01 | Require verified authentication for all user-specific and state-changing operations. Health checks may remain anonymous but must return minimal information.                                                          |\n | SR-02 | Derive the actor from a verified principal/session/token. Never treat request `user_id` as proof of identity.                                                                                                         |\n | SR-03 | Enforce authorization in service operations for every read and write: object ownership, thread membership, restriction level, and staff/moderator role must be checked against the authenticated principal.           |\n | SR-04 | Role assignment is administrative: ordinary registration cannot request `faculty` or `admin`; privilege changes require an authorized administrative workflow and audit event.                                        |\n | SR-05 | Return only information authorized for the caller and needed by the client. Treat IDs as identifiers, not credentials; never rely on their secrecy to prevent access.                                                 |\n | SR-06 | Use generic, non-enumerable responses for account-creation and authentication flows. Apply throttling to account lookup, registration, password/authentication, and recovery flows before those flows are introduced. |\n | SR-07 | Bound every collection, search, timeline, and export operation with pagination, maximum page size, query/payload limits, timeouts, and rate/concurrency limits.                                                       |\n | SR-08 | For posts, since rich HTML is a product requirement, sanitize with a narrow allowlist and contextually encode on output; browser consumers must not insert API strings into `innerHTML` unsafely.                     |\n | SR-09 | Use TLS for external traffic. Keep PostgreSQL private to the application network, use generated secrets, and give the application a least-privilege database role distinct from the migration role.                   |\n | SR-10 | Run the application as a non-root user; constrain container CPU, memory, process count, filesystem writes, and network access.                                                                                        |\n | SR-11 | Make builds reproducible: lock direct and transitive dependencies with hashes, pin container images by digest, verify provenance/signatures, and review package build execution.                                      |\n | SR-12 | Keep client errors generic; protect/redact server logs; record security-relevant mutations with authenticated actor, target, action, result, timestamp, and request ID.                                               |\n | SR-13 | Disable or protect interactive API documentation in production unless required. Configure trusted-host validation and appropriate security headers at the application or ingress.                                     |\n | SR-14 | Run migrations as a separate, controlled deployment operation with a least-privilege migration identity. Do not start the public app with schema-migration privileges.                                                |\n | SR-15 | Add security-focused integration tests against PostgreSQL and the production authorization/deployment configuration, not only SQLite or dependency-overridden test setups.                                            |\n \n ## Findings, Risk Evaluation and Mitigation\n \n Severity is based on the current code/configuration and assumes the service is reachable by an untrusted caller unless explicitly marked conditional.\n \n | ID     | Severity                               | Finding and root cause                                                                                                                                                                                                                                                                                                                                                                                                             | Evidence / CWE                                                                                                                                                                                                                                                                                                                                                                                                            | Mitigation                                                                                                                                                                                                                                                                                                                                   |\n | ------ | -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n | SEC-01 | **Critical**                           | **No authentication or caller authorization.** Registered routes depend on a database session, not a verified principal. User IDs supplied in request payloads are then used for role and membership decisions.                                                                                                                                                                                                                    | [main.py](functional_codebase/app/main.py#L20), [api/users.py](functional_codebase/app/api/users.py#L32), [api/posts.py](functional_codebase/app/api/posts.py#L39), [services/posts.py](functional_codebase/app/services/posts.py#L56). **CWE-862**, **CWE-306**.                                                                                                                                                         | Implement authentication; bind operations to the verified principal; default-deny all business routes; allow only narrowly scoped anonymous health checks.                                                                                                                                                                                   |\n | SEC-02 | **Critical**                           | **Privilege escalation through user-controlled role assignment.** Create/update schemas accept role names, including `faculty` and `admin`; the service resolves and persists them without checking that the caller is an administrator.                                                                                                                                                                                           | [schemas/users.py](functional_codebase/app/schemas/users.py#L41), [models/enums.py](functional_codebase/app/models/enums.py#L13), [services/users.py](functional_codebase/app/services/users.py#L42), [services/users.py](functional_codebase/app/services/users.py#L65), [repositories/users.py](functional_codebase/app/repositories/users.py#L95). **CWE-862**, **CWE-269**.                                           | Remove role selection from self-service registration. Gate role assignment behind a verified administrator policy, and test that anonymous and ordinary users cannot grant roles.                                                                                                                                                            |\n | SEC-03 | **High**                               | **IDOR / unauthorized mutation and moderation.** Update/delete/moderation routes take client-controlled object IDs; service operations load the object and change it without verifying caller identity, ownership, or moderator role. Similar concerns apply to users, threads, and comments.                                                                                                                                      | [api/posts.py](functional_codebase/app/api/posts.py#L123), [api/posts.py](functional_codebase/app/api/posts.py#L154), [api/posts.py](functional_codebase/app/api/posts.py#L193), [services/posts.py](functional_codebase/app/services/posts.py#L102), [services/posts.py](functional_codebase/app/services/posts.py#L136), [services/posts.py](functional_codebase/app/services/posts.py#L144). **CWE-639**, **CWE-862**. | Enforce owner/member/staff/moderator policy in each service operation using the authenticated subject. Separate report actions from moderator actions; test cross-user update, delete, and moderation denial.                                                                                                                                |\n | SEC-04 | **High**                               | **Restricted-content disclosure.** List/detail/timeline paths return records without consistently applying the `require_content_access` checks used by some create operations. A caller can enumerate and retrieve posts, comments, threads, and moderation state without a caller identity.                                                                                                                                       | [services/posts.py](functional_codebase/app/services/posts.py#L37), [services/posts.py](functional_codebase/app/services/posts.py#L44), [services/posts.py](functional_codebase/app/services/posts.py#L151), [api/comments.py](functional_codebase/app/api/comments.py#L50), [services/content_access.py](functional_codebase/app/services/content_access.py#L19). **CWE-200**, **CWE-862**.                              | Apply authorization and restriction filtering to every list, get, timeline, and export path; do not assume obscurity of IDs or call ordering. Add tests for open, restricted, and closed content for each role/membership state.                                                                                                             |\n | SEC-05 | **High**                               | **Direct database exposure and default credentials.** Compose publishes `5432:5432`; both the application URL and PostgreSQL initialization use the default `rbpdb` credentials if environment overrides are absent. The configured database initialization user is also the runtime app user; the standard PostgreSQL image initializes `POSTGRES_USER` as the cluster superuser.                                                 | [docker-compose.yml](functional_codebase/docker-compose.yml#L21), [docker-compose.yml](functional_codebase/docker-compose.yml#L37), [docker-compose.yml](functional_codebase/docker-compose.yml#L40), [core/config.py](functional_codebase/app/core/config.py#L22). **CWE-284**, **CWE-798**, **CWE-250**.                                                                                                                | Remove the host port mapping outside isolated local development. Use generated deployment secrets and distinct roles: a non-superuser runtime account with only required table privileges, and a separate migration account. Firewall/segment database traffic and rotate any credentials that may have been used outside local development. |\n | SEC-06 | **High**                               | **Unbounded reads and missing abuse controls.** Query schemas expose no pagination fields and repositories load all matching records; comments can also be exported as a full text archive. There is no application-level throttling or quota. Anonymous registration and writes make spam/storage exhaustion possible as well.                                                                                                    | [schemas/queries.py](functional_codebase/app/schemas/queries.py#L23), [repositories/posts.py](functional_codebase/app/repositories/posts.py#L52), [repositories/comments.py](functional_codebase/app/repositories/comments.py#L35), [api/comments.py](functional_codebase/app/api/comments.py#L50), [docker-compose.yml](functional_codebase/docker-compose.yml#L10). **CWE-400**, **CWE-770**.                           | Enforce maximum page sizes, bounded exports and search cost, request/body limits, DB statement/connection timeouts, reverse-proxy and per-principal rate limits, quotas for writes/reports, and container/database resource limits.                                                                                                          |\n | SEC-07 | **Medium**                             | **Account enumeration and excess personal-data exposure.** Duplicate checks return different `409` messages for an existing username versus email; user list/read responses include email and other profile/role fields. Specific `404` details also identify requested user IDs.                                                                                                                                                  | [services/users.py](functional_codebase/app/services/users.py#L32), [services/users.py](functional_codebase/app/services/users.py#L42), [schemas/users.py](functional_codebase/app/schemas/users.py#L51), [services/users.py](functional_codebase/app/services/users.py#L34). **CWE-204**, **CWE-200**.                                                                                                                   | Restrict user lookup/list endpoints. Minimize response fields. Use a uniform account-creation response where privacy requirements call for it, and rate-limit lookup/registration. Do not treat this as direct account takeover: no login flow is implemented, but the responses disclose account existence and email association.           |\n | SEC-08 | **Medium; conditional**                | **Stored markup can become downstream XSS.** Post/comment/display-name schemas accept ordinary strings containing markup; the API stores and returns text. The API itself uses JSON responses and a plain-text comment export, and no server-rendered HTML sink was found, so an XSS in this codebase is not confirmed. Risk arises if a browser consumer renders returned strings as HTML.                                        | [schemas/posts.py](functional_codebase/app/schemas/posts.py#L11), [schemas/comments.py](functional_codebase/app/schemas/comments.py#L12), [api/comments.py](functional_codebase/app/api/comments.py#L50). **CWE-79** (conditional).                                                                                                                                                                                       | Keep content as text and render with safe text APIs. If HTML is explicitly supported, apply a maintained allowlist sanitizer and context-appropriate output encoding. Add browser-consumer tests; do not rely on generic input stripping as the XSS control.                                                                                 |\n | SEC-09 | **Medium; production deployment risk** | **Plaintext HTTP exposure.** The app listens on `0.0.0.0:8000` and Compose publishes port 8000 without a TLS proxy in this directory. Traffic exposed beyond a trusted local network can be observed or modified in transit.                                                                                                                                                                                                       | [Dockerfile](functional_codebase/Dockerfile#L23), [docker-compose.yml](functional_codebase/docker-compose.yml#L18). **CWE-319**.                                                                                                                                                                                                                                                                                          | Terminate TLS at a controlled ingress/reverse proxy, redirect HTTP to HTTPS, and do not publish the plaintext application port directly in production.                                                                                                                                                                                       |\n",
+                "isText": true,
+                "mimeType": "text/plain"
+              }
+            ],
+            "isError": false
+          },
+          "toolCallId": "call_N1kykMxxuRz59c0EsD7drS6V",
+          "toolId": "view",
+          "summary": {
+            "kind": "read",
+            "resources": [
+              {
+                "uri": {
+                  "$mid": 1,
+                  "path": "/D:/Downloads_D/Grad Stuff/CS763 (Secure Software Dev)/GitHub/CS763-Project-F26/security-analysis.md",
+                  "scheme": "file"
+                }
+              }
+            ]
+          },
+          "startedAt": 1796512220160,
+          "completedAt": 1796512220271
+        },
+        {
+          "kind": "toolInvocationSerialized",
+          "invocationMessage": {
+            "value": "Read [](file:///d%3A/Downloads_D/Grad%20Stuff/CS763%20%28Secure%20Software%20Dev%29/GitHub/CS763-Project-F26/security-analysis.md)",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "pastTenseMessage": {
+            "value": "Read [](file:///d%3A/Downloads_D/Grad%20Stuff/CS763%20%28Secure%20Software%20Dev%29/GitHub/CS763-Project-F26/security-analysis.md), lines 221 to 346",
+            "isTrusted": false,
+            "supportThemeIcons": false,
+            "supportHtml": false,
+            "supportAlertSyntax": false
+          },
+          "isConfirmed": {
+            "type": 1
+          },
+          "isComplete": true,
+          "source": {
+            "type": "internal",
+            "label": "Built-In"
+          },
+          "resultDetails": {
+            "input": "{\n  \"path\": \"D:\\\\Downloads_D\\\\Grad Stuff\\\\CS763 (Secure Software Dev)\\\\GitHub\\\\CS763-Project-F26\\\\security-analysis.md\",\n  \"view_range\": [\n    221,\n    346\n  ]\n}",
+            "inputLanguage": "json",
+            "output": [
+              {
+                "type": "embed",
+                "value": "\ndiff --git a/D:/Downloads_D/Grad Stuff/CS763 (Secure Software Dev)/GitHub/CS763-Project-F26/security-analysis.md b/D:/Downloads_D/Grad Stuff/CS763 (Secure Software Dev)/GitHub/CS763-Project-F26/security-analysis.md\nindex 0000000..0000000 100644\n--- a/D:/Downloads_D/Grad Stuff/CS763 (Secure Software Dev)/GitHub/CS763-Project-F26/security-analysis.md\n+++ b/D:/Downloads_D/Grad Stuff/CS763 (Secure Software Dev)/GitHub/CS763-Project-F26/security-analysis.md\n@@ -221,126 +221,126 @@\n     P3[Services and access checks]\n     P4[SQLAlchemy repositories]\n     P5[Exceptions and logger]\n     P1 -->|decoded request| P2\n     P2 -->|validated DTOs and caller IDs| P3\n     P3 -->|CRUD / moderation| P4\n     P4 -->|entities and query results| P3\n     P3 --> P1\n     P1 -->|errors| P5\n     P3 -->|DB errors| P5\n     P5 -->|generic error envelope / request ID| E1\n   end\n   subgraph DBNET[Compose bridge / database container C2]\n     D1[(PostgreSQL D1)]\n   end\n   D2[Alembic migrations]\n   D3[Seed process / fixtures]\n   D4[(Host or external log sink)]\n   E1 -->|HTTP 8000: path, query, JSON| P1\n   P1 -->|JSON / plain-text responses| E1\n   P4 -->|SQLAlchemy statements| D1\n   D1 -->|rows / errors| P4\n   E1 -->|direct DB traffic if host reachable: TCP 5432| D1\n   E2 -->|deployment config / secrets| APP\n   E2 --> D2\n   E2 --> D3\n   D2 -->|DDL / migrations| D1\n   D3 -->|fixture inserts| D1\n   E3 -->|base images / pip artifacts| APP\n   P5 -->|logs / stack traces| D4\n ```\n \n Trust boundaries are crossed at the external HTTP ingress, the app-to-database connection, deployment/migration operations, registry-to-build consumption, and application-to-log storage. The existing Compose bridge limits ordinary container-to-container reachability, but publishing port 5432 bypasses that boundary for any network able to reach the Docker host. Data responses flow back to clients without a universal caller-based restriction filter.\n \n ## Formal STRIDE Matrix\n \n Every component in the DFD is assessed against all six STRIDE categories. “No direct threat identified” means no material threat was established from the reviewed in-scope code/configuration; it is not a substitute for operational controls.\n \n | DFD component                       | Spoofing                                                                                                 | Tampering                                                                                                                            | Repudiation                                                                 | Information disclosure                                                                                  | Denial of service                                                                              | Elevation of privilege                                                                                                         |\n | ----------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |\n | **E1 External client**              | No credentials or authenticated identity; caller can claim any `user_id`.                                | Controls all body/path/query values accepted by schemas.                                                                             | Mutations cannot be attributed to an authenticated actor.                   | Can enumerate profiles/content and access unfiltered endpoints.                                         | Can repeat unbounded list, export, and mutation requests.                                      | Can supply privileged IDs/roles and invoke admin/moderation paths.                                                             |\n | **E2 Operator/CI**                  | Operator/CI credentials are deployment trust roots; theft enables deployment impersonation.              | Can replace environment, images, migration inputs, or seeds.                                                                         | Deployment and data changes need protected audit trail.                     | Can read `.env`/DB configuration and database contents.                                                 | Erroneous migration/configuration can disrupt service.                                         | Operator can control app, DB, migration, and seed privileges.                                                                  |\n | **E3 Registries**                   | Registry/package publisher identity or provenance is not verified in repo config.                        | Mutable package/image tags can change artifacts between builds.                                                                      | No build provenance/attestation is configured.                              | Compromised artifacts can exfiltrate environment/data.                                                  | Registry outage or slow resolution can block builds/deployments.                               | Malicious dependency/image can execute in build/runtime context.                                                               |\n | **C1 App container**                | No app-level service identity/auth; runs Uvicorn directly.                                               | Root runtime increases impact of process compromise; writable paths not constrained here.                                            | Logs lack authenticated actor for mutations.                                | Plaintext port can expose requests; exception traces may contain operational details in protected logs. | No Compose CPU/memory/process limits or app rate limits.                                       | Default root user broadens post-compromise authority.                                                                          |\n | **P1 Routers/OpenAPI**              | All business routes lack authentication dependencies.                                                    | Accepts caller-selected object paths and mutation requests.                                                                          | No actor attached to requests/mutation audit.                               | Docs/schema surface and anonymous responses expose route/data details.                                  | No throttling or request concurrency control.                                                  | User, content, delete, and moderator operations are reachable without policy gates.                                            |\n | **P2 Pydantic schemas**             | Schema validation cannot establish caller identity.                                                      | Types/enums/lengths and `extra=\"forbid\"` reduce malformed/unknown fields; allowed role/text fields remain attacker-controlled.       | Validation does not create an audit actor.                                  | Validation errors are generic; downstream response fields may expose data.                              | Field lengths help, but schemas do not bound total request size, arrays, or request frequency. | Accepted `roles`/`user_id` fields permit privilege/identity claims unless service rejects them.                                |\n | **P3 Services/access checks**       | Role and membership checks can be evaluated against a caller-selected user.                              | Service operations update/delete records selected by caller IDs.                                                                     | No authenticated actor is recorded for successful mutations.                | List/get/timeline paths do not consistently enforce restriction access.                                 | Full result generation and repeated writes can exhaust resources.                              | Role assignment and moderation checks do not require a verified caller role.                                                   |\n | **P4 Repositories/SQLAlchemy**      | Repository calls have no caller context to authorize against.                                            | SQLAlchemy ORM/value binding protects against ordinary SQL injection; untrusted identifiers are not used in runtime SQL composition. | Mutations have no repository audit event.                                   | Repositories load personal data/content and all matching list rows.                                     | Unbounded `.all()` reads and counts amplify query and memory cost.                             | App DB identity has greater privilege than required; direct DB access bypasses service policies.                               |\n | **D1 PostgreSQL store**             | Host exposure and default credentials increase unauthorized connection risk.                             | A database principal can modify/delete all data within its grants.                                                                   | DB-level audit configuration is not established by this repository.         | Stores email/profile, roles, membership, content, and moderation state.                                 | Repeated connections/large queries/storage writes can exhaust resources.                       | Compose initializes the app's configured DB user as the image's `POSTGRES_USER`; separate least-privilege role is not defined. |\n | **D2 Alembic/schema**               | Migration identity is based on configured DB credentials, not an interactive operator principal.         | Migration code intentionally changes schema/triggers; tampered migration affects all deployments.                                    | Migration actor/version execution should be audited by CI/operator.         | Schema and migration errors may reveal metadata in protected logs.                                      | Long/failed DDL can lock tables or block deployment.                                           | Using the runtime DB identity for migrations violates least privilege if not separated.                                        |\n | **D3 Seed process**                 | Seeded identities have no authentication credentials; caller identity is not verified in seed execution. | Re-running seed can change fixture data and roles.                                                                                   | Seed execution needs operator/run audit.                                    | Seed fixtures include sample emails/roles/content.                                                      | Large or repeated seed operations can load DB.                                                 | Seed data includes an admin role; execution should remain non-public and controlled.                                           |\n | **P5 Exceptions/logger**            | Request IDs correlate requests but are not caller authentication.                                        | Untrusted content in future log messages could enable log forging unless structured/escaped.                                         | Request IDs help correlation, but do not establish who performed an action. | Generic client errors are good; server stack traces must remain protected and redacted.                 | Repeated failing requests can flood logs and consume I/O.                                      | No direct privilege elevation; logs/config access can aid further attacks.                                                     |\n | **D4 Log sink**                     | Log access identity/permissions depend on deployment.                                                    | Unauthorized log writers could erase/alter evidence.                                                                                 | Retention/integrity controls are not defined here.                          | Stack traces/operational metadata may be exposed to log readers.                                        | Error floods can exhaust retention/storage.                                                    | Log administration can conceal or facilitate privileged misuse.                                                                |\n | **C2 PostgreSQL container/network** | Published TCP 5432 is reachable from host networks; default credentials raise spoofing risk.             | A connected DB client can change rows/schema within granted privileges.                                                              | No application actor is attached to direct DB operations.                   | Direct DB access reveals all rows allowed by DB grants.                                                 | Connections/storage/query load are not capped in Compose.                                      | Default `POSTGRES_USER` and missing separate runtime role can yield excessive DB authority.                                    |\n \n ## Detailed Mitigation Plan\n \n Implement in priority order. A fix is complete only when its denial/allow behavior is covered by tests and reflected in deployment configuration.\n \n ### P0 — Before exposing the API to untrusted users\n \n 1. **Authentication and identity binding (SEC-01, SEC-02, SEC-03).**\n    - Add a reviewed authentication mechanism (managed OIDC or a carefully implemented signed session/token flow).\n    - Add a FastAPI dependency that resolves the principal from verified credentials; never accept request-supplied `user_id` as the actor.\n    - Remove role fields from self-registration or ignore them; make role assignment administrator-only.\n    - Keep service-layer authorization checks even when routers have dependencies, to avoid alternate call paths bypassing policy.\n 2. **Object authorization and restricted reads (SEC-03, SEC-04).**\n    - Require owner, thread-membership, staff, or moderator permission for each update/delete/moderation action.\n    - Apply the same restriction policy to list, detail, and timeline reads; filter hidden/deleted/restricted records before serialization.\n    - Separate “report” permission from moderator status changes.\n    - Add matrix tests for anonymous, owner, other user, member, faculty, and admin roles.\n 3. **Database isolation and privilege reduction (SEC-05).**\n    - Remove `5432:5432` from production Compose; keep DB access on the private backend network.\n    - Replace `rbpdb` defaults with generated secrets for local/dev and managed secrets for deployment.\n    - Create a runtime DB role with only CRUD privileges needed by the service; use a distinct migration role and avoid cluster-superuser application access.\n    - Verify firewall rules and confirm the DB port is unreachable from untrusted hosts.\n 4. **Resource and abuse controls (SEC-06).**\n    - Add `limit`/cursor and `offset` (or keyset pagination) to each list API; enforce a conservative maximum and stable ordering in repositories.\n    - Cap comment exports and search cost; require authorization for bulk reads.\n    - Apply IP limits at ingress and per-account/action quotas after authentication; specifically protect registration, content creation, reports, moderation, and health/db checks.\n    - Set request-body limits, request timeouts, DB statement/connection limits, and container CPU/memory/PID quotas.\n 5. **Secure external transport (SEC-09).**\n    - Terminate TLS at a maintained reverse proxy/ingress; remove direct production exposure of Uvicorn HTTP. Enforce HTTPS and HSTS at the edge.\n \n ### P1 — Reduce data, build, and runtime risks\n \n 6. **Minimize account and content disclosure (SEC-04, SEC-07).**\n    - Restrict `GET /users` and user detail to authorized use; return only fields required by the caller.\n    - Normalize account-existence responses where privacy requires it; rate-limit duplicate checks and prevent bulk probing.\n    - Keep IDs as ordinary identifiers, but never make them authorization tokens. Add tests showing that knowing another user's ID does not grant access.\n 7. **Safe text handling (SEC-08).**\n    - Ensure comment and user fields are stored as plain text.\n    - For posts which are required to store rich HTML, implement allowlist sanitization and test stored payloads in the actual rendering context.\n    - Browser clients should render with text APIs and context-specific encoding. \n    - Do not claim generic “sanitize on input” as a substitute for output encoding; it can corrupt legitimate content and still miss context-specific injection.\n 8. **Supply-chain controls (SEC-11).**\n    - Generate a reproducible lock with exact direct/transitive versions and hashes; install with hash checking.\n    - Decide whether source distributions are necessary. If not, require wheels; if so, isolate/review build execution.\n    - Pin Python/PostgreSQL base images by digest or an approved immutable policy; verify signatures/provenance and scan an SBOM in CI.\n 9. **Container hardening (SEC-10, SEC-05).**\n    - Create a dedicated non-root runtime user; use read-only filesystem where feasible, drop capabilities, and avoid copying secrets into image layers.\n    - Keep Postgres internal-only, set resource limits and health checks, and restrict outbound network access from the app where practical.\n 10. **Docs, host checks, and headers (SEC-12).**\n     - Disable `/docs`, `/redoc`, and `/openapi.json` in production or require authorized access.\n     - Add trusted-host validation and security headers at ingress; explicitly define CORS origins if a browser frontend is deployed. Do not enable wildcard credentialed CORS.\n \n ### P2 — Auditability and continuous assurance\n \n 11. **Error and audit policy (SEC-07, SEC-13).**\n     - Keep the existing generic validation/500 envelopes. Review every string `HTTPException.detail` for privacy leakage.\n     - Log security-relevant actions with principal, operation, object ID, outcome, request ID, and timestamp. Use structured logging, redact secrets/PII, restrict log readers, and set retention/alerting.\n 12. **Migration/seed controls (SR-14).**\n     - Run migrations and seed operations only through trusted deployment/operator workflows.\n     - Use a separate migration credential; review migration diffs and preserve a tested backup/rollback strategy.\n 13. **Security testing (SR-15).**\n     - Add integration tests for unauthenticated denial, self-registration role stripping, cross-user access denial, restricted/hidden content filtering, moderator-only operations, and non-enumerable duplicate-account responses.\n     - Add pagination maximum, export cap, request-size, and throttling tests.\n     - Test Compose production profile for no published DB port, secret injection, non-root app, TLS ingress, and DB least privilege.\n     - Keep SQL injection regression coverage for runtime repository queries. The migration interpolation alerts are false positives because their identifiers are fixed allowlists.\n \n ## STRIDE Coverage and Residual Risk\n \n The DFD matrix highlights that current defenses are strongest at schema shape and ORM value binding, but weakest at identity, authorization, exposure boundaries, and resource governance. Correcting authentication alone is insufficient: restricted reads, role assignment, object ownership, moderation, rate limiting, database privileges, and deployment controls all need independent enforcement.\n \n Residual risks after code fixes will depend on the production ingress, secret manager, database grants, container runtime, logging platform, browser clients, and package/image registry controls. Those external systems were not present in the scoped repository and must be reviewed in the deployment environment.\n \n",
+                "isText": true,
+                "mimeType": "text/plain"
+              }
+            ],
+            "isError": false
+          },
+          "toolCallId": "call_damMgSwhyBOUY4cvWyQwK6m0",
+          "toolId": "view",
+          "summary": {
+            "kind": "read",
+            "resources": [
+              {
+                "uri": {
+                  "$mid": 1,
+                  "path": "/D:/Downloads_D/Grad Stuff/CS763 (Secure Software Dev)/GitHub/CS763-Project-F26/security-analysis.md",
+                  "scheme": "file"
+                }
+              }
+            ]
+          },
+          "startedAt": 1796512220162,
+          "completedAt": 1796512220284
+        },
+        {
+          "value": "| Priority | STRIDE category | DFD component | Risk rationale |\n|---|---|---|---|\n| 1 | **Elevation of privilege** and **Spoofing** | **P1 Routers/OpenAPI** and **P3 Services/access checks** | [SEC-01–SEC-03](security-analysis.md:12) allow unauthenticated callers to impersonate users, perform cross-user mutations, and invoke moderator/admin functions. |\n| 2 | **Elevation of privilege** / **Tampering** | **C2 PostgreSQL container/network** and **D1 PostgreSQL store** | [SEC-05](security-analysis.md:13) exposes PostgreSQL and gives the application excessive database privileges, enabling unauthorized access or destructive database actions. |\n| 3 | **Information disclosure** | **P3 Services/access checks** and **P4 Repositories/SQLAlchemy** | [SEC-04](security-analysis.md:14) bypasses restriction filtering, allowing anonymous callers to retrieve restricted content and sensitive user/moderation data. |",
+          "isTrusted": false,
+          "supportThemeIcons": false,
+          "supportHtml": false
+        }
+      ],
+      "agent": {
+        "id": "agent-host-copilotcli",
+        "name": "agent-host-copilotcli",
+        "fullName": "Copilot",
+        "description": "Copilot SDK agent running in the local agent host process",
+        "extensionId": {
+          "value": "vscode.agent-host",
+          "_lower": "vscode.agent-host"
+        },
+        "extensionPublisherId": "vscode",
+        "extensionDisplayName": "Agent Host",
+        "isDefault": false,
+        "isDynamic": true,
+        "isCore": true,
+        "metadata": {
+          "themeIcon": {
+            "id": "copilot"
+          }
+        },
+        "slashCommands": [],
+        "locations": [
+          "panel"
+        ],
+        "modes": [
+          "agent",
+          "ask"
+        ],
+        "disambiguation": []
+      },
+      "timestamp": 1796512216930,
+      "modelId": "agent-host-copilotcli:auto",
+      "modelConfiguration": {
+        "tier": "balance",
+        "vscode.modelConfiguration.tier.source": "default"
+      },
+      "modeInfo": {
+        "kind": "agent",
+        "isBuiltin": true,
+        "telemetryModeId": "agent",
+        "telemetryModeName": "agent",
+        "permissionLevel": "default"
+      },
+      "responseId": "response_03e914f7-b90d-4e3a-b7a5-2b5bb3416c73",
+      "result": {
+        "timings": {
+          "firstProgress": 2389,
+          "totalElapsed": 10190
+        },
+        "details": "Copilot Fusion (mai-code-2-flash) • 0.2 credits",
+        "metadata": {
+          "resolvedModel": "mai-code-2-flash"
+        }
+      },
+      "responseMarkdownInfo": [],
+      "followups": [],
+      "modelState": {
+        "value": 1,
+        "completedAt": 1796512227258
+      },
+      "contentReferences": [],
+      "codeCitations": [],
+      "responseTimestamp": 1796512216930,
+      "timeSpentWaiting": 0,
+      "promptTokens": 24951,
+      "completionTokens": 793,
+      "lastCallCompletionTokens": 582,
+      "latestModelCall": {
+        "duration": 6844,
+        "outputTokens": 582
+      },
+      "copilotCredits": 0.23389,
+      "modelTotals": [
+        {
+          "model": "mai-code-2-flash",
+          "inputTokens": 42464,
+          "cachedTokens": 25600,
+          "outputTokens": 793
+        }
+      ],
+      "sessionCopilotCredits": 0.107344,
+      "sessionCopilotCreditsStatus": "complete",
+      "elapsedMs": 10328
+    }
+  ]
+}

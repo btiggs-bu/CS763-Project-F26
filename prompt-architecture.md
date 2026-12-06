@@ -65,11 +65,11 @@ SECTION 2: REMEDIATION SCOPE
 
 2.2 STRIDE Threats (exactly 3, from your security-analysis.md)
 
-| # | STRIDE category | DFD component | One-line risk rationale |
-|---|---|---|---|
-| T1 | [ ] | [ ] | [ ] |
-| T2 | [ ] | [ ] | [ ] |
-| T3 | [ ] | [ ] | [ ] |
+| #   | STRIDE category | DFD component | One-line risk rationale |
+| --- | --------------- | ------------- | ----------------------- |
+| T1  | Elevation of privilege and Spoofing             | P1 Routers/OpenAPI and P3 Services/access checks           | SEC-01–SEC-03 allow unauthenticated callers to impersonate users, perform cross-user mutations, and invoke moderator/admin functions.                     |
+| T2  | Elevation of privilege / Tampering             | C2 PostgreSQL container/network and D1 PostgreSQL store           | SEC-05 exposes PostgreSQL and gives the application excessive database privileges, enabling unauthorized access or destructive database actions.                     |
+| T3  | 	Information disclosure             | P3 Services/access checks and P4 Repositories/SQLAlchemy           | SEC-04 bypasses restriction filtering, allowing anonymous callers to retrieve restricted content and sensitive user/moderation data.                     |
 
 ================================================================================
 
