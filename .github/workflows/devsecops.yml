@@ -43,6 +43,27 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
 
+      - name: Build and Start Mock Token Issuer
+        run: |
+          docker build -t cs763-token-issuer ./token_issuer
+          docker volume create issuer-keys
+          docker run --detach \
+            --name token-issuer \
+            --publish 127.0.0.1:9000:9000 \
+            --volume issuer-keys:/app/keys \
+            --env ISSUER=http://localhost:9000 \
+            --env AUDIENCE=cs763-api \
+            --env ALG=RS256 \
+            cs763-token-issuer
+          for attempt in {1..15}; do
+            if curl --fail --silent http://localhost:9000/health; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker logs token-issuer
+          exit 1
+
       - name: Set Up Python
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 #v7.0.0
         with:

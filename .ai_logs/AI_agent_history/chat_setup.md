@@ -8,6 +8,7 @@
 
 - [Request 1](#request-1): within the `functional_codebase` directory, update the database and all relev...
 - [Request 2](#request-2): complete any setup that is needed for this change to be tested manually via p...
+- [Request 3](#request-3): #attachment:README.md #attachment:devsecops.yml I have added the token_issuer...
 
 ---
 
@@ -252,7 +253,7 @@ The full test suite passed: **25 passed**. The seed integration test also passed
 ---
 
 <a name="request-2"></a>
-## Request 2 [^](#table-of-contents) [<](#request-1) >
+## Request 2 [^](#table-of-contents) [<](#request-1) [>](#request-3)
 
 ### Participant
 
@@ -317,4 +318,46 @@ Postman setup is complete. The rebuilt API and PostgreSQL are running at `http:/
 Updated [POSTMAN_MANUAL_TESTS.md](</D:/Downloads_D/Grad Stuff/CS763 (Secure Software Dev)/GitHub/CS763-Project-F26/functional_codebase/POSTMAN_MANUAL_TESTS.md>) with setup commands and steps that assign `faculty_instructor`, then verify it can create an announcement with a restricted override. I smoke-tested that flow successfully and removed the temporary test user.
 
 > *Response time: 139.30 seconds*
+> <br>*Model: agent-host-copilotcli:auto*
+
+---
+
+<a name="request-3"></a>
+## Request 3 [^](#table-of-contents) [<](#request-2) >
+
+### Participant
+
+#attachment:README.md #attachment:devsecops.yml I have added the token_issuer folder, which contains a dockerfile, mock token issuer, and a readme that explains how to run the token issuer as a service next to an API. Without making any other changes to how the API functions or incorporating this mock token issuer, please use the example in the readme to add the service to devsecops.yml. ensure that the project still works exactly as before and that the token issuer can successfully run alongside it without affecting its function.
+
+### Assistant
+
+<details>
+  <summary>Used 2 references</summary>
+  <p>📄 README.md<br>📄 devsecops.yml</p>
+</details>
+
+
+
+I’ll compare the token issuer’s documented Compose example with the existing workflow, then make the smallest workflow-only change and validate its YAML and service wiring.
+<details>
+  <summary>Read **README.md**</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\token_issuer\\README.md"
+}</p>
+</details>
+
+<details>
+  <summary>Read **devsecops.yml**</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\.github\\workflows\\devsecops.yml"
+}</p>
+</details>
+
+The workflow now builds the checked-in token issuer image and runs it as an isolated container on loopback port 9000; it does not pass issuer settings to or otherwise change the API. I’m validating workflow syntax and the container’s health endpoint now.
+
+Added a workflow step in [devsecops.yml](</D:/Downloads_D/Grad Stuff/CS763 (Secure Software Dev)/GitHub/CS763-Project-F26/.github/workflows/devsecops.yml>) that builds the image from `token_issuer/`, starts it on loopback port 9000 with persistent keys, and waits for its health endpoint. It runs independently; no API settings or behavior were changed.
+
+Validation: the workflow YAML parsed, the issuer image built, and a local container passed its health check and issued a token. Only `devsecops.yml` is modified.
+
+> *Response time: 80.82 seconds*
 > <br>*Model: agent-host-copilotcli:auto*
