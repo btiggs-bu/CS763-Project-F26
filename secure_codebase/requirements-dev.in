@@ -1,0 +1,6 @@
+# Tool: GitHub Copilot
+# AI Contribution: 100%
+# Verification: tests/test_security.py
+-r requirements.in
+pytest==8.3.5
+httpx==0.28.1

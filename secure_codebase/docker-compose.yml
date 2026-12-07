@@ -1,0 +1,108 @@
+# Tool: GitHub Copilot
+# AI Contribution: 100%
+# Verification: tests/test_security.py
+
+services:
+  app:
+    build:
+      context: .
+      target: runtime
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in secure_codebase/.env}
+      FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY:?Set FIELD_ENCRYPTION_KEY in secure_codebase/.env}
+      JWT_ISSUER: ${JWT_ISSUER:-http://token-issuer:9000}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-cs763-api}
+      JWT_JWKS_URL: ${JWT_JWKS_URL:-http://token-issuer:9000/.well-known/jwks.json}
+    ports:
+      - "127.0.0.1:${APP_PORT:-8000}:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      token-issuer:
+        condition: service_healthy
+    networks:
+      - backend
+      - frontend
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+
+  test:
+    build:
+      context: .
+      target: test
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL in secure_codebase/.env}
+      FIELD_ENCRYPTION_KEY: ${FIELD_ENCRYPTION_KEY:?Set FIELD_ENCRYPTION_KEY in secure_codebase/.env}
+      JWT_ISSUER: ${JWT_ISSUER:-http://token-issuer:9000}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-cs763-api}
+      JWT_JWKS_URL: ${JWT_JWKS_URL:-http://token-issuer:9000/.well-known/jwks.json}
+      TOKEN_ISSUER_URL: http://token-issuer:9000
+    depends_on:
+      db:
+        condition: service_healthy
+      token-issuer:
+        condition: service_healthy
+    networks:
+      - backend
+      - frontend
+    profiles:
+      - test
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-rbpdb}
+      POSTGRES_USER: ${POSTGRES_BOOTSTRAP_USER:?Set POSTGRES_BOOTSTRAP_USER in secure_codebase/.env}
+      POSTGRES_PASSWORD: ${POSTGRES_BOOTSTRAP_PASSWORD:?Set POSTGRES_BOOTSTRAP_PASSWORD in secure_codebase/.env}
+      APP_DB_USER: ${APP_DB_USER:?Set APP_DB_USER in secure_codebase/.env}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:?Set APP_DB_PASSWORD in secure_codebase/.env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./docker/init-db.sql:/docker-entrypoint-initdb.d/10-app-role.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 8
+    networks:
+      - backend
+    restart: unless-stopped
+
+  token-issuer:
+    build:
+      context: ../token_issuer
+    environment:
+      ISSUER: ${JWT_ISSUER:-http://token-issuer:9000}
+      AUDIENCE: ${JWT_AUDIENCE:-cs763-api}
+      ALG: RS256
+      HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:9000:9000"
+    volumes:
+      - issuer_keys:/app/keys
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9000/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    networks:
+      - frontend
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  issuer_keys:
+
+networks:
+  backend:
+    internal: true
+  frontend:
+    driver: bridge

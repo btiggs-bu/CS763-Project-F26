@@ -1,0 +1,9 @@
+# Tool: GitHub Copilot
+# AI Contribution: 100%
+# Verification: tests/test_security.py
+fastapi==0.115.12
+uvicorn==0.34.0
+pydantic-settings==2.8.1
+SQLAlchemy==2.0.40
+psycopg[binary]==3.2.6
+PyJWT[crypto]==2.10.1

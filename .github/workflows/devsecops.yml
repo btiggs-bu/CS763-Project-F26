@@ -36,7 +36,11 @@ jobs:
           --health-retries=5
 
     env:
-      DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/rbpdb
+      DATABASE_URL: postgresql+psycopg://rbpdb_app:ci-test-only-password@localhost:5432/rbpdb
+      JWT_ISSUER: http://localhost:9000
+      JWT_AUDIENCE: cs763-api
+      JWT_JWKS_URL: http://localhost:9000/.well-known/jwks.json
+      TOKEN_ISSUER_URL: http://localhost:9000
     
     steps:
 
@@ -69,20 +73,24 @@ jobs:
         with:
           python-version: '3.10'
 
+      - name: Generate Ephemeral Test Encryption Key
+        run: |
+          python -c "import base64,os,secrets; key=base64.urlsafe_b64encode(secrets.token_bytes(32)).decode(); open(os.environ['GITHUB_ENV'],'a').write('FIELD_ENCRYPTION_KEY='+key+'\n')"
+
       - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r functional_codebase/requirements.txt
+          pip install --require-hashes --only-binary=:all: -r secure_codebase/requirements-dev.txt
 
       - name: Install Ruff
         run: python -m pip install ruff
 
       - name: Run Ruff
-        run: python -m ruff check functional_codebase/
+        run: python -m ruff check secure_codebase/
         continue-on-error: true
 
       - name: Verify Application Imports
-        working-directory: functional_codebase
+        working-directory: secure_codebase
         run: |
           python -c "from app.main import app"
       
@@ -91,9 +99,14 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y postgresql-client
           pg_isready -h localhost -p 5432 -U postgres
+          PGPASSWORD=postgres psql -v ON_ERROR_STOP=1 -h localhost -p 5432 -U postgres -d rbpdb <<'SQL'
+          CREATE ROLE rbpdb_app LOGIN PASSWORD 'ci-test-only-password' NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION;
+          ALTER DATABASE rbpdb OWNER TO rbpdb_app;
+          SQL
 
-      #- name: Run Tests
-      #  run: python -m pytest
+      - name: Run Secure Service Tests
+        working-directory: secure_codebase
+        run: python -m pytest
 
   semgrep:
     name: Semgrep Security Scan
@@ -114,7 +127,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
 
       - name: Run Semgrep Scan
-        run: semgrep scan --config auto functional_codebase/ --sarif --output=semgrep.sarif
+        run: semgrep scan --config auto secure_codebase/ --sarif --output=semgrep.sarif
 
       - name: Upload results as downloadable artifact
         if: always()
@@ -168,7 +181,7 @@ jobs:
 
       - name: Build Docker Image
         run: |
-          docker build -t rbpdb functional_codebase/
+          docker build -t rbpdb secure_codebase/
 
       - name: Run Trivy Scan
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 #v0.36.0
