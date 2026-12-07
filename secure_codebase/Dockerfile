@@ -12,9 +12,13 @@ RUN python -m pip install --no-cache-dir --require-hashes --only-binary=:all: -r
 
 FROM dependencies AS test
 RUN python -m pip install --no-cache-dir --require-hashes --only-binary=:all: -r requirements-dev.txt
-COPY app/ ./app/
-COPY tests/ ./tests/
-COPY pytest.ini ./
+RUN addgroup --system --gid 10001 service \
+ && adduser --system --uid 10001 --ingroup service --no-create-home service \
+ && chown service:service /app
+COPY --chown=10001:10001 app/ ./app/
+COPY --chown=10001:10001 tests/ ./tests/
+COPY --chown=10001:10001 pytest.ini ./
+USER 10001:10001
 CMD ["python", "-m", "pytest"]
 
 FROM dependencies AS runtime

@@ -60,9 +60,6 @@ def current_principal(
         raise unauthorized()
     token = credentials.credentials
     try:
-        header = jwt.get_unverified_header(token)
-        if header.get("alg") not in ALLOWED_ALGORITHMS or not header.get("kid"):
-            raise unauthorized()
         signing_key = get_jwks_client().get_signing_key_from_jwt(token).key
         claims = jwt.decode(
             token,
@@ -72,6 +69,7 @@ def current_principal(
             audience=settings.jwt_audience,
             options={
                 "require": ["iss", "sub", "aud", "iat", "nbf", "exp", "jti", "roles"],
+                "verify_signature": True,
             },
         )
     except (PyJWKClientConnectionError, URLError) as exc:
