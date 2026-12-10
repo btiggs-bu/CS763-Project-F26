@@ -56,3 +56,5 @@ List and timeline routes accept `page_size` (1–100) and `offset` (0–1,000,00
 Service settings and the complete local mock dataset are in [spec.md](./spec.md). `requirements.txt` and `requirements-dev.txt` are exact hash-locked dependency sets. The Docker build uses only binary wheels and a non-root application user. Compose initializes a separate non-superuser application role with access limited to the service database.
 
 To run tests without Compose, install `requirements-dev.txt` with hash checking and set `FIELD_ENCRYPTION_KEY`; `pytest` uses isolated in-memory SQLite and signs test JWTs locally. Set `TOKEN_ISSUER_URL=http://localhost:9000` to exercise the mock provider integration test as well.
+
+For focused manual authentication, row-authorization, moderation, and encryption checks, see [POSTMAN_MANUAL_TESTS.md](./POSTMAN_MANUAL_TESTS.md).

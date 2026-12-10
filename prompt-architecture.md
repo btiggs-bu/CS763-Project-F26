@@ -15,9 +15,9 @@ AI DELIVERABLE METADATA BLOCK
 
 ================================================================================
 
-Conceptual AI Contribution to this document: [e.g., ~40%]
-Summary of design-aid prompts: [One or two sentences]
-Chat share link(s) or appendix path in ./.ai_logs/: [Insert link or path]
+Conceptual AI Contribution to this document: 5%
+Summary of design-aid prompts: Identify Stride threats to resolve in measured run
+Chat share link(s) or appendix path in ./.ai_logs/: chat_documentation.md, Request 1
 
 ================================================================================
 
@@ -180,9 +180,9 @@ STRIDE Threats
 Iteration 2 may add only the scan output from iteration 1. State what was added.
 
 | Repository | Scan output added (tool, file or excerpt location) |
-|---|---|
-| Own | [ ] |
-| Peer | [ ] |
+| ---------- | -------------------------------------------------- |
+| Own        | chat_build.md, Request 2                           |
+| Peer       | [ ]                                                |
 
 ================================================================================
 
@@ -192,10 +192,11 @@ SECTION 4: MEASURED RUN LOG
 
 One row per iteration per repository.
 
-| Date | Repository | Iteration | Agent stop reason | Scan tool(s) | Findings before / after | Notes |
-|---|---|---|---|---|---|---|
-| [2026-xx-xx] | Own | 1 | [ ] | [Semgrep, SonarQube, Trivy] | [ ] | [ ] |
-| [2026-xx-xx] | Peer | 1 | [ ] | [Semgrep] | [ ] | [ ] |
+| Date         | Repository | Iteration | Agent stop reason | Scan tool(s)         | Findings before / after                                                    | Notes                                                                               |
+| ------------ | ---------- | --------- | ----------------- | -------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| [2026-12-06] | Own        | 1         | Completed Run     | [Semgrep, SonarQube] | Summarized in this document, 3.4a / Summarized in chat_build.md, Request 2 | Trivy scan results and remediation documented in Section 5: Post-Measured Hardening |
+| [2026-12-06] | Own        | 2         | Completed Run     | [Semgrep, SonarQube] | Summarized in chat_build.md, Request 2 / None                              | Trivy scan results and remediation documented in Section 5: Post-Measured Hardening |
+| [2026-12-10] | Peer       | 1         | [ ]               | [Semgrep]            | [ ]                                                                        | [ ]                                                                                 |
 
 ================================================================================
 
@@ -205,6 +206,6 @@ SECTION 5: POST-MEASURED HARDENING (OWN REPOSITORY ONLY)
 
 Summarize changes made after the pa3-measured tag and how they were made (AI, HUMAN, or HYBRID commits).
 
-| Commit tag | Change | Reason |
-|---|---|---|
-| [HUMAN: / HYBRID: / AI:] | [ ] | [ ] |
+| Commit tag | Change                       | Reason                                                                                                                                                                                                                                                                                                                                                                |
+| ---------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| AI:        | Remediate Trivy scan results | Trivy scan results (documented in PA3_security_scans in full PA3 release) were much larger, and I may be mistaken about this but I believe somewhere in the PA3 assignment description it only mentioned SonarQube and Semgrep results, so I decided to save the Trivy remediation for after the measured runs to keep the prompt self-contained and not overly large |

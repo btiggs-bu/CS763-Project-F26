@@ -4,11 +4,11 @@
     "type": "split",
     "children": [
       {
-        "id": "0e788f8bef464381",
+        "id": "3e8efbea6c7b83f0",
         "type": "tabs",
         "children": [
           {
-            "id": "85456993846ba89f",
+            "id": "2bba94f7d630a7a5",
             "type": "leaf",
             "state": {
               "type": "markdown",
@@ -20,8 +20,37 @@
               "icon": "lucide-file",
               "title": "prompt-architecture"
             }
+          },
+          {
+            "id": "216ea18eca3c15aa",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "security_remediation_journal.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "security_remediation_journal"
+            }
+          },
+          {
+            "id": "c200d6a8a3a5f746",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": ".ai_logs/AI_agent_history/chat_documentation.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "chat_documentation"
+            }
           }
-        ]
+        ],
+        "currentTab": 2
       }
     ],
     "direction": "vertical"
@@ -83,8 +112,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 200,
-    "collapsed": true
+    "width": 200
   },
   "right": {
     "id": "8709a0b2bbdefe07",
@@ -189,43 +217,42 @@
       "bases:Create new base": false
     }
   },
-  "active": "85456993846ba89f",
+  "active": "c200d6a8a3a5f746",
   "lastOpenFiles": [
+    "security_remediation_journal.md",
+    "prompt-architecture.md",
+    ".ai_logs/AI_agent_history/chat_documentation.md",
+    "functional_codebase/POSTMAN_MANUAL_TESTS.md",
     "secure_codebase/.env",
-    "secure_codebase/test-secure.db-journal",
-    "secure_codebase/test-secure.db",
-    ".ai_logs/AI_agent_history/chat_build.md",
-    ".ai_logs/AI_agent_history/chat_build.json",
-    "secure_codebase/.ruff_cache/0.17.6/12420653382144724582",
-    "secure_codebase/.ruff_cache/0.17.6/17996549532083036910",
-    "secure_codebase/.ruff_cache/0.17.6",
-    "secure_codebase/.ruff_cache/.gitignore",
-    "secure_codebase/.ruff_cache/CACHEDIR.TAG",
-    "secure_codebase/.ruff_cache",
-    "secure_codebase/docker/init-db.sql",
+    "secure_codebase/POSTMAN_MANUAL_TESTS.md",
+    "secure_codebase/.pytest_cache/v/cache/stepwise",
+    "secure_codebase/.pytest_cache/v/cache/nodeids",
+    "secure_codebase/.pytest_cache/v/cache",
+    "secure_codebase/.pytest_cache/v",
     "secure_codebase/.pytest_cache/README.md",
+    "secure_codebase/.pytest_cache/CACHEDIR.TAG",
+    "secure_codebase/.pytest_cache/.gitignore",
+    "secure_codebase/.pytest_cache",
+    "secure_codebase/tests/__pycache__/test_security.cpython-310-pytest-8.3.5.pyc",
+    "secure_codebase/app/__pycache__/security.cpython-310.pyc",
+    ".ai_logs/AI_agent_history/chat_build.md",
     "secure_codebase/spec.md",
     "secure_codebase/README.md",
     ".ai_logs/AI_agent_history/assignment_2/conceptual_journal.md",
     "sast-triage-report.md",
     "security-analysis.md",
-    "prompt-architecture.md",
     "token_issuer/README.md",
-    ".ai_logs/AI_agent_history/chat_documentation.md",
     ".ai_logs/AI_agent_history/chat_setup.md",
     "cross_service_remediation_analysis.md",
     "cross_service_remediation_analysis_template.md",
-    "security_remediation_journal.md",
     "functional_codebase/Dockerfile.md",
     ".ai_logs/conceptual_journal.md",
     "security-analysis (generated).md",
     ".ai_logs/AI_agent_history/chat_security.md",
     "sast-triage-report (generated).md",
-    "functional_codebase/POSTMAN_MANUAL_TESTS.md",
     ".ai_logs/AI_external_log_build.md",
     "README.md",
     ".ai_logs/AI_agent_history/agent_log_manual.md",
-    "spec.md",
-    ".pytest_cache/README.md"
+    "spec.md"
   ]
 }
