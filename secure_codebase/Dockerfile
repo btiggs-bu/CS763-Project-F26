@@ -12,7 +12,8 @@ RUN python -m pip install --no-cache-dir --require-hashes --only-binary=:all: -r
 
 FROM dependencies AS test
 RUN python -m pip install --no-cache-dir --require-hashes --only-binary=:all: -r requirements-dev.txt \
- && chown 10001:10001 /app
+ && chown 10001:10001 /app \
+ && python -m pip uninstall --yes pip setuptools
 COPY --chown=10001:10001 app/ ./app/
 COPY --chown=10001:10001 tests/ ./tests/
 COPY --chown=10001:10001 pytest.ini ./
@@ -20,6 +21,7 @@ USER 10001:10001
 CMD ["python", "-m", "pytest"]
 
 FROM dependencies AS runtime
+RUN python -m pip uninstall --yes pip setuptools
 COPY app/ ./app/
 USER 10001:10001
 EXPOSE 8000

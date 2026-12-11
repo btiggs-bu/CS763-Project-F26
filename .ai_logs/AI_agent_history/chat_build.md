@@ -10,6 +10,7 @@
 - [Request 2](#request-2): The following issues were found via semgrep and sonar scan. Please remediate ...
 - [Request 3](#request-3): #attachment:trivy-results.sarif Here are the Trivy scan results after the mos...
 - [Request 4](#request-4): I reverted the changes made from the previous request that remediated the tri...
+- [Request 5](#request-5): trivy is still reporting the setuptools findings, please resolve the discrepancy
 
 ---
 
@@ -613,7 +614,7 @@ I updated the pinned runtime image to Alpine, upgraded PyJWT to 2.15.1, and upda
 ---
 
 <a name="request-4"></a>
-## Request 4 [^](#table-of-contents) [<](#request-3) >
+## Request 4 [^](#table-of-contents) [<](#request-3) [>](#request-5)
 
 ### Participant
 
@@ -636,4 +637,26 @@ Reapplied the same Trivy remediation: switched the pinned base image to Python 3
 I didn’t rerun Compose integration tests because a pre-existing `secure_codebase/.env` was present; I left it untouched. Changes are limited to [Dockerfile](</D:/Downloads_D/Grad Stuff/CS763 (Secure Software Dev)/GitHub/CS763-Project-F26/secure_codebase/Dockerfile>), [requirements.in](</D:/Downloads_D/Grad Stuff/CS763 (Secure Software Dev)/GitHub/CS763-Project-F26/secure_codebase/requirements.in>), [requirements.txt](</D:/Downloads_D/Grad Stuff/CS763 (Secure Software Dev)/GitHub/CS763-Project-F26/secure_codebase/requirements.txt>), and [requirements-dev.txt](</D:/Downloads_D/Grad Stuff/CS763 (Secure Software Dev)/GitHub/CS763-Project-F26/secure_codebase/requirements-dev.txt>).
 
 > *Response time: 168.51 seconds*
+> <br>*Model: agent-host-copilotcli:auto*
+
+---
+
+<a name="request-5"></a>
+## Request 5 [^](#table-of-contents) [<](#request-4) >
+
+### Participant
+
+trivy is still reporting the setuptools findings, please resolve the discrepancy
+
+### Assistant
+
+I’ll trace the scanner’s reported package back to the exact image layer and metadata, then adjust the image build so the final artifact—not just the active `pip show` result—has a single unambiguous setuptools installation.
+
+Found the source: pip’s own embedded CycloneDX SBOM (`pip/_vendor/bom.cdx.json`) lists vendored setuptools 70.3.0. Trivy was reporting that embedded component, not the installed setuptools distribution. Since pip and setuptools are build-time tools and the service doesn’t need them at runtime, I’ll remove both from the final test and runtime stages, then confirm the scanner inventory no longer includes them.
+
+Resolved: Trivy was finding setuptools `70.3.0` in pip’s embedded `pip/_vendor/bom.cdx.json` SBOM—not the installed setuptools `84.2.1`. The image now removes pip and setuptools after dependency installation in both final stages of [Dockerfile](</D:/Downloads_D/Grad Stuff/CS763 (Secure Software Dev)/GitHub/CS763-Project-F26/secure_codebase/Dockerfile>). Neither is needed to run the service.
+
+Verified the app still imports, the container tests pass (**11 passed, 1 skipped**), and Semgrep reports **0 Dockerfile findings**. Trivy 0.77 now reports **0 vulnerabilities** for the runtime image.
+
+> *Response time: 398.19 seconds*
 > <br>*Model: agent-host-copilotcli:auto*
