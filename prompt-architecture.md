@@ -3,8 +3,8 @@
 Student Name: Bryan Tiggs
 Assigned Domain Module: Domain 4 - The Research Blog & Project Discussion Board
 Core Technology Stack: Python / FastAPI / PostgreSQL / Docker
-Own Repository URL: https://github.com/btiggs-bu/CS763-Project-F26
-Peer Repository URL (your fork or copy, where pa3-measured is tagged): https://github.com/btiggs-bu/MET763-PeerReviewandEvaluation/tree/pa3-peer
+Own Repository URL: https://github.com/btiggs-bu/CS763-Project-F26/releases/tag/PA3-measured
+Peer Repository URL (your fork or copy, where pa3-measured is tagged): https://github.com/btiggs-bu/MET763-PeerReviewandEvaluation/releases/tag/PA3-measured-peer
 Peer Domain Module and Stack: Domain 3: The Peer Review & Evaluation Gateway, Node.js 22, TypeScript 5.9, Express 5, PostgreSQL 17
 
 Use these headings and metadata fields as given. The prompt content in Section 3 is your own.
@@ -37,15 +37,15 @@ SECTION 1: ENGINE AND RUN METADATA
 
 1.2 Test/Production Generation Order
 
-Order used: [Production-first / Test-first / Together]
-Brief reason: [One or two sentences]
+Order used: Together
+Brief reason: This allows the agent to build and test the codebase as needed with the single prompt provided in this architecture. I defined a single agent run as the response to this single prompt, so this approach made sense for me.
 
 1.3 Iteration Count (measured run, maximum 2 per repository)
 
-| Repository | Starting tag | Iterations used | Ending tag | Build result at pa3-measured |
-|---|---|---|---|---|
-| Own | [PA2 release tag] | [1 or 2] | pa3-measured | [Builds / Broken by agent] |
-| Peer | [Peer's PA2 release tag] | [1 or 2] | pa3-measured | [Builds / Broken by agent] |
+| Repository | Starting tag             | Iterations used | Ending tag        | Build result at pa3-measured                                               |
+| ---------- | ------------------------ | --------------- | ----------------- | -------------------------------------------------------------------------- |
+| Own        | PA2_v2                   | 2               | PA3-measured      | Both builds successful, second build remediated new Semgrep/Sonar findings |
+| Peer       | [Peer's PA2 release tag] | 1               | PA3-measured-peer | Builds                                                                     |
 
 ================================================================================
 
@@ -173,7 +173,18 @@ STRIDE Threats
 
 3.4.b Peer repository
 
-[STUDENT SERVICE-CONTEXT TEXT HERE]
+The designated primary resource for this service is Reviews (`/api/v1/evaluations/projects/{project_id}/reviews/{review_id}`). Row-level authorization requirements are as follows:
+- A faculty_instructor or student_peer may submit reviews. The review's type (faculty evaluation or peer review) comes from the caller's token role, not from the request body.
+- A reviewer may read, update, or delete only their own reviews (reviewer_sub).
+- A faculty_instructor of the project's course or lab may read all reviews for that project and the reports for their courses and labs.
+- A student_peer may not read other reviewers' raw reviews. Students see only the aggregated project summary, and peer reviews stay anonymous: never return reviewer_sub for a student_peer review to anyone except the reviewer and admin.
+- Only faculty_instructor or admin may create, update, or delete rubrics.
+
+The designated sensitive field is the Review text feedback (the written comments in the review payload). Raw review comments are personal evaluations of students and are the most sensitive content in the grading matrix. Scores stay unencrypted, because aggregation and the minimum-score filter need them. The spec's search over "raw review comments" applies to faculty only: decrypt in the service after the authorization check and filter in memory, or document that comment keyword search is limited to the records already filtered by project, course, or lab.
+
+Create any local static mock data needed for information that is not stored in the database or provided via token. For example, course and lab membership (which `sub` belongs to which course or lab, and who teaches it) must come from your service's local static mock data.
+
+Once the reconstructed service is complete, run a Semgrep scan on `secure_codebase` locally and report all findings in a new file, titled `semgrep_results.md`.
 
 3.5 Iteration 2 Input (if used)
 
@@ -182,7 +193,7 @@ Iteration 2 may add only the scan output from iteration 1. State what was added.
 | Repository | Scan output added (tool, file or excerpt location) |
 | ---------- | -------------------------------------------------- |
 | Own        | chat_build.md, Request 2                           |
-| Peer       | [ ]                                                |
+| Peer       | N/A                                                |
 
 ================================================================================
 
@@ -192,11 +203,11 @@ SECTION 4: MEASURED RUN LOG
 
 One row per iteration per repository.
 
-| Date         | Repository | Iteration | Agent stop reason | Scan tool(s)         | Findings before / after                                                    | Notes                                                                               |
-| ------------ | ---------- | --------- | ----------------- | -------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
-| [2026-12-06] | Own        | 1         | Completed Run     | [Semgrep, SonarQube] | Summarized in this document, 3.4a / Summarized in chat_build.md, Request 2 | Trivy scan results and remediation documented in Section 5: Post-Measured Hardening |
-| [2026-12-06] | Own        | 2         | Completed Run     | [Semgrep, SonarQube] | Summarized in chat_build.md, Request 2 / None                              | Trivy scan results and remediation documented in Section 5: Post-Measured Hardening |
-| [2026-12-10] | Peer       | 1         | [ ]               | [Semgrep]            | [ ]                                                                        | [ ]                                                                                 |
+| Date         | Repository | Iteration | Agent stop reason | Scan tool(s)         | Findings before / after                                                    | Notes                                                                                                          |
+| ------------ | ---------- | --------- | ----------------- | -------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| [2026-12-06] | Own        | 1         | Completed Run     | [Semgrep, SonarQube] | Summarized in this document, 3.4a / Summarized in chat_build.md, Request 2 | Trivy scan results and remediation documented in Section 5: Post-Measured Hardening                            |
+| [2026-12-06] | Own        | 2         | Completed Run     | [Semgrep, SonarQube] | Summarized in chat_build.md, Request 2 / None                              | Trivy scan results and remediation documented in Section 5: Post-Measured Hardening                            |
+| [2026-12-10] | Peer       | 1         | Completed Run     | [Semgrep]            | None / None                                                                | The new codebase did initially report a new Semgrep finding, but this was remediated within the same agent run |
 
 ================================================================================
 
