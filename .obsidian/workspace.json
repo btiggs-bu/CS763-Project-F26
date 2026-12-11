@@ -190,6 +190,12 @@
   },
   "active": "216ea18eca3c15aa",
   "lastOpenFiles": [
+    "secure_codebase/.__atomic-write0d257647",
+    "secure_codebase/.__atomic-write211795f6",
+    "PA3_security_scans/trivy-results.sarif",
+    "PA3_security_scans",
+    "PA3_trivy_scan/trivy-results.sarif",
+    "PA3_trivy_scan",
     "AI_ref/Peer_reference/semgrep_results.md",
     ".ai_logs/AI_agent_history/chat_peer.md",
     "prompt-architecture.md",
@@ -199,11 +205,6 @@
     "AI_ref/Peer_reference/functional-codebase/tests",
     "AI_ref/Peer_reference/functional-codebase/src/services/scoring.ts",
     "AI_ref/Peer_reference/functional-codebase/src/services/rubrics.ts",
-    "AI_ref/Peer_reference/functional-codebase/src/services/reviews.ts",
-    "AI_ref/Peer_reference/functional-codebase/src/services/aggregation.ts",
-    "AI_ref/Peer_reference/functional-codebase/src/services",
-    "AI_ref/Peer_reference/functional-codebase/src/routes/evaluations.ts",
-    "AI_ref/Peer_reference/functional-codebase/src/routes",
     "AI_ref/Peer_reference/functional-codebase/README.md",
     "AI_ref/Peer_reference/secure_codebase/semgrep_results.md",
     "AI_ref/Peer_reference/secure_codebase/README.md",
@@ -224,7 +225,6 @@
     "functional_codebase/Dockerfile.md",
     ".ai_logs/conceptual_journal.md",
     "security-analysis (generated).md",
-    ".ai_logs/AI_agent_history/chat_security.md",
-    "sast-triage-report (generated).md"
+    ".ai_logs/AI_agent_history/chat_security.md"
   ]
 }
