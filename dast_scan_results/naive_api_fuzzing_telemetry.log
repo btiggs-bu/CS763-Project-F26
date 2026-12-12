@@ -1,0 +1,772 @@
+ffuf v2.1.0 | API-path fuzzing derived from live functional OpenAPI | max 5 requests/sec, 3 threads | GET only
+
+### Role context: student
+System.Management.Automation.RemoteException
+        /'___\  /'___\           /'___\       
+       /\ \__/ /\ \__/  __  __  /\ \__/       
+       \ \ ,__\\ \ ,__\/\ \/\ \ \ \ ,__\      
+        \ \ \_/ \ \ \_/\ \ \_\ \ \ \ \_/      
+         \ \_\   \ \_\  \ \____/  \ \_\       
+          \/_/    \/_/   \/___/    \/_/       
+System.Management.Automation.RemoteException
+       v2.1.0
+________________________________________________
+System.Management.Automation.RemoteException
+ :: Method           : GET
+ :: URL              : http://127.0.0.1:18000/FUZZ
+ :: Wordlist         : FUZZ: C:\Users\BLUESH~1\AppData\Local\Temp\secure-dast-run\naive-routes.txt
+ :: Header           : Authorization: Bearer [REDACTED student bearer token]
+ :: Output file      : C:\Users\BLUESH~1\AppData\Local\Temp\secure-dast-run\naive-student.json
+ :: File format      : json
+ :: Follow redirects : false
+ :: Calibration      : false
+ :: Timeout          : 8
+ :: Threads          : 3
+ :: Matcher          : Response status: all
+________________________________________________
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+:: Progress: [0/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 404, Size: 22, Words: 2, Lines: 1, Duration: 4ms]
+
+
+| URL | http://127.0.0.1:18000/?api/v1/discussions/posts
+
+
+    * FUZZ: ?api/v1/discussions/posts
+
+:: Progress: [0/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [1/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [1/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+:: Progress: [2/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+[Status: 500, Size: 172, Words: 4, Lines: 1, Duration: 18ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/posts/1
+
+
+    * FUZZ: api/v1/discussions/posts/1
+
+:: Progress: [2/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 500, Size: 172, Words: 4, Lines: 1, Duration: 14ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/posts/1/comments
+
+
+    * FUZZ: api/v1/discussions/posts/1/comments
+
+:: Progress: [2/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [3/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [3/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+:: Progress: [4/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+[Status: 500, Size: 172, Words: 4, Lines: 1, Duration: 26ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/posts/1/comments/1
+
+
+    * FUZZ: api/v1/discussions/posts/1/comments/1
+
+:: Progress: [4/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [4/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 405, Size: 31, Words: 3, Lines: 1, Duration: 2ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/posts/1/comments/1/moderation
+
+
+    * FUZZ: api/v1/discussions/posts/1/comments/1/moderation
+
+:: Progress: [5/15] :: Job [1/1] :: 6 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [5/15] :: Job [1/1] :: 6 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 405, Size: 31, Words: 3, Lines: 1, Duration: 1ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/posts/1/comments/1/report
+
+
+    * FUZZ: api/v1/discussions/posts/1/comments/1/report
+
+:: Progress: [6/15] :: Job [1/1] :: 6 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [6/15] :: Job [1/1] :: 6 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 405, Size: 31, Words: 3, Lines: 1, Duration: 1ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/posts/1/moderation
+
+
+    * FUZZ: api/v1/discussions/posts/1/moderation
+
+:: Progress: [6/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [7/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [7/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [7/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 405, Size: 31, Words: 3, Lines: 1, Duration: 1ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/posts/1/report
+
+
+    * FUZZ: api/v1/discussions/posts/1/report
+
+:: Progress: [8/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [8/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 422, Size: 174, Words: 3, Lines: 1, Duration: 5ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/scopes/1/1/timeline
+
+
+    * FUZZ: api/v1/discussions/scopes/1/1/timeline
+
+:: Progress: [9/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [9/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 500, Size: 172, Words: 4, Lines: 1, Duration: 12ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/threads
+
+
+    * FUZZ: api/v1/discussions/threads
+
+:: Progress: [10/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [10/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 500, Size: 172, Words: 4, Lines: 1, Duration: 8ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/threads/1
+
+
+    * FUZZ: api/v1/discussions/threads/1
+
+:: Progress: [10/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [11/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 500, Size: 172, Words: 4, Lines: 1, Duration: 6ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/users
+
+
+    * FUZZ: api/v1/users
+
+:: Progress: [11/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [12/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [12/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [12/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 500, Size: 172, Words: 4, Lines: 1, Duration: 6ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/users/1
+
+
+    * FUZZ: api/v1/users/1
+
+:: Progress: [13/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 200, Size: 20, Words: 1, Lines: 1, Duration: 2ms]
+
+
+| URL | http://127.0.0.1:18000/health
+
+
+    * FUZZ: health
+
+:: Progress: [13/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [14/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [14/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 200, Size: 20, Words: 1, Lines: 1, Duration: 4ms]
+
+
+| URL | http://127.0.0.1:18000/health/db
+
+
+    * FUZZ: health/db
+
+:: Progress: [14/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [15/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:03] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [15/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:03] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [15/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:03] :: Errors: 0 ::
+
+### Role context: faculty_instructor
+System.Management.Automation.RemoteException
+        /'___\  /'___\           /'___\       
+       /\ \__/ /\ \__/  __  __  /\ \__/       
+       \ \ ,__\\ \ ,__\/\ \/\ \ \ \ ,__\      
+        \ \ \_/ \ \ \_/\ \ \_\ \ \ \ \_/      
+         \ \_\   \ \_\  \ \____/  \ \_\       
+          \/_/    \/_/   \/___/    \/_/       
+System.Management.Automation.RemoteException
+       v2.1.0
+________________________________________________
+System.Management.Automation.RemoteException
+ :: Method           : GET
+ :: URL              : http://127.0.0.1:18000/FUZZ
+ :: Wordlist         : FUZZ: C:\Users\BLUESH~1\AppData\Local\Temp\secure-dast-run\naive-routes.txt
+ :: Header           : Authorization: Bearer [REDACTED faculty_instructor bearer token]
+ :: Output file      : C:\Users\BLUESH~1\AppData\Local\Temp\secure-dast-run\naive-faculty_instructor.json
+ :: File format      : json
+ :: Follow redirects : false
+ :: Calibration      : false
+ :: Timeout          : 8
+ :: Threads          : 3
+ :: Matcher          : Response status: all
+________________________________________________
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+:: Progress: [0/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 404, Size: 22, Words: 2, Lines: 1, Duration: 2ms]
+
+
+| URL | http://127.0.0.1:18000/?api/v1/discussions/posts
+
+
+    * FUZZ: ?api/v1/discussions/posts
+
+:: Progress: [0/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [1/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [1/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [2/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 500, Size: 172, Words: 4, Lines: 1, Duration: 6ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/posts/1
+
+
+    * FUZZ: api/v1/discussions/posts/1
+
+:: Progress: [2/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 500, Size: 172, Words: 4, Lines: 1, Duration: 26ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/posts/1/comments
+
+
+    * FUZZ: api/v1/discussions/posts/1/comments
+
+:: Progress: [2/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [3/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [3/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [4/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 500, Size: 172, Words: 4, Lines: 1, Duration: 7ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/posts/1/comments/1
+
+
+    * FUZZ: api/v1/discussions/posts/1/comments/1
+
+:: Progress: [4/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 405, Size: 31, Words: 3, Lines: 1, Duration: 1ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/posts/1/comments/1/moderation
+
+
+    * FUZZ: api/v1/discussions/posts/1/comments/1/moderation
+
+:: Progress: [4/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [5/15] :: Job [1/1] :: 6 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [5/15] :: Job [1/1] :: 6 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 405, Size: 31, Words: 3, Lines: 1, Duration: 2ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/posts/1/comments/1/report
+
+
+:: Progress: [6/15] :: Job [1/1] :: 6 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+    * FUZZ: api/v1/discussions/posts/1/comments/1/report
+
+:: Progress: [6/15] :: Job [1/1] :: 6 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 405, Size: 31, Words: 3, Lines: 1, Duration: 1ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/posts/1/moderation
+
+
+    * FUZZ: api/v1/discussions/posts/1/moderation
+
+:: Progress: [6/15] :: Job [1/1] :: 6 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [7/15] :: Job [1/1] :: 6 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [7/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 405, Size: 31, Words: 3, Lines: 1, Duration: 1ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/posts/1/report
+
+
+    * FUZZ: api/v1/discussions/posts/1/report
+
+:: Progress: [8/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [8/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 422, Size: 174, Words: 3, Lines: 1, Duration: 3ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/scopes/1/1/timeline
+
+
+    * FUZZ: api/v1/discussions/scopes/1/1/timeline
+
+:: Progress: [8/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [9/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [9/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 500, Size: 172, Words: 4, Lines: 1, Duration: 7ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/threads
+
+
+    * FUZZ: api/v1/discussions/threads
+
+:: Progress: [10/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [10/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 500, Size: 172, Words: 4, Lines: 1, Duration: 6ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/threads/1
+
+
+    * FUZZ: api/v1/discussions/threads/1
+
+:: Progress: [10/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [11/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [11/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [12/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 500, Size: 172, Words: 4, Lines: 1, Duration: 5ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/users
+
+
+    * FUZZ: api/v1/users
+
+:: Progress: [12/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 500, Size: 172, Words: 4, Lines: 1, Duration: 8ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/users/1
+
+
+    * FUZZ: api/v1/users/1
+
+:: Progress: [12/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [13/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 200, Size: 20, Words: 1, Lines: 1, Duration: 2ms]
+
+
+| URL | http://127.0.0.1:18000/health
+
+
+    * FUZZ: health
+
+:: Progress: [13/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [14/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [14/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [14/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 200, Size: 20, Words: 1, Lines: 1, Duration: 3ms]
+
+
+| URL | http://127.0.0.1:18000/health/db
+
+
+    * FUZZ: health/db
+
+:: Progress: [15/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:03] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [15/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:03] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [15/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:03] :: Errors: 0 ::
+
+### Role context: admin
+System.Management.Automation.RemoteException
+        /'___\  /'___\           /'___\       
+       /\ \__/ /\ \__/  __  __  /\ \__/       
+       \ \ ,__\\ \ ,__\/\ \/\ \ \ \ ,__\      
+        \ \ \_/ \ \ \_/\ \ \_\ \ \ \ \_/      
+         \ \_\   \ \_\  \ \____/  \ \_\       
+          \/_/    \/_/   \/___/    \/_/       
+System.Management.Automation.RemoteException
+       v2.1.0
+________________________________________________
+System.Management.Automation.RemoteException
+ :: Method           : GET
+ :: URL              : http://127.0.0.1:18000/FUZZ
+ :: Wordlist         : FUZZ: C:\Users\BLUESH~1\AppData\Local\Temp\secure-dast-run\naive-routes.txt
+ :: Header           : Authorization: Bearer [REDACTED admin bearer token]
+ :: Output file      : C:\Users\BLUESH~1\AppData\Local\Temp\secure-dast-run\naive-admin.json
+ :: File format      : json
+ :: Follow redirects : false
+ :: Calibration      : false
+ :: Timeout          : 8
+ :: Threads          : 3
+ :: Matcher          : Response status: all
+________________________________________________
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+:: Progress: [0/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [0/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 404, Size: 22, Words: 2, Lines: 1, Duration: 1ms]
+
+
+| URL | http://127.0.0.1:18000/?api/v1/discussions/posts
+
+
+    * FUZZ: ?api/v1/discussions/posts
+
+:: Progress: [1/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [1/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 500, Size: 172, Words: 4, Lines: 1, Duration: 7ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/posts/1
+
+
+    * FUZZ: api/v1/discussions/posts/1
+
+:: Progress: [1/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [2/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 500, Size: 172, Words: 4, Lines: 1, Duration: 6ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/posts/1/comments
+
+
+    * FUZZ: api/v1/discussions/posts/1/comments
+
+:: Progress: [2/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [3/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [3/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 500, Size: 172, Words: 4, Lines: 1, Duration: 6ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/posts/1/comments/1
+
+
+    * FUZZ: api/v1/discussions/posts/1/comments/1
+
+:: Progress: [3/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [4/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 405, Size: 31, Words: 3, Lines: 1, Duration: 1ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/posts/1/comments/1/moderation
+
+
+    * FUZZ: api/v1/discussions/posts/1/comments/1/moderation
+
+:: Progress: [4/15] :: Job [1/1] :: 0 req/sec :: Duration: [0:00:00] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [5/15] :: Job [1/1] :: 6 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [5/15] :: Job [1/1] :: 6 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+:: Progress: [5/15] :: Job [1/1] :: 6 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+[Status: 405, Size: 31, Words: 3, Lines: 1, Duration: 1ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/posts/1/comments/1/report
+
+
+    * FUZZ: api/v1/discussions/posts/1/comments/1/report
+
+:: Progress: [6/15] :: Job [1/1] :: 6 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 405, Size: 31, Words: 3, Lines: 1, Duration: 1ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/posts/1/moderation
+
+
+    * FUZZ: api/v1/discussions/posts/1/moderation
+
+:: Progress: [6/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [7/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 405, Size: 31, Words: 3, Lines: 1, Duration: 2ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/posts/1/report
+
+
+    * FUZZ: api/v1/discussions/posts/1/report
+
+:: Progress: [7/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [8/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [8/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 422, Size: 174, Words: 3, Lines: 1, Duration: 3ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/scopes/1/1/timeline
+
+
+    * FUZZ: api/v1/discussions/scopes/1/1/timeline
+
+:: Progress: [8/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [9/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [9/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:01] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 500, Size: 172, Words: 4, Lines: 1, Duration: 6ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/threads
+
+
+    * FUZZ: api/v1/discussions/threads
+
+:: Progress: [10/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [10/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 500, Size: 172, Words: 4, Lines: 1, Duration: 6ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/discussions/threads/1
+
+
+    * FUZZ: api/v1/discussions/threads/1
+
+:: Progress: [10/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [11/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 500, Size: 172, Words: 4, Lines: 1, Duration: 6ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/users
+
+
+    * FUZZ: api/v1/users
+
+:: Progress: [11/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [12/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [12/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 500, Size: 172, Words: 4, Lines: 1, Duration: 12ms]
+
+
+| URL | http://127.0.0.1:18000/api/v1/users/1
+
+
+    * FUZZ: api/v1/users/1
+
+:: Progress: [12/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [13/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 200, Size: 20, Words: 1, Lines: 1, Duration: 5ms]
+
+
+| URL | http://127.0.0.1:18000/health
+
+
+    * FUZZ: health
+
+:: Progress: [13/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [14/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [14/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+
+
+[Status: 200, Size: 20, Words: 1, Lines: 1, Duration: 3ms]
+
+
+| URL | http://127.0.0.1:18000/health/db
+
+
+    * FUZZ: health/db
+
+:: Progress: [14/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:02] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [15/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:03] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [15/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:03] :: Errors: 0 ::
+System.Management.Automation.RemoteException
+:: Progress: [15/15] :: Job [1/1] :: 5 req/sec :: Duration: [0:00:03] :: Errors: 0 ::

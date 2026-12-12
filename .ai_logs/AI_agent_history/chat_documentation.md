@@ -12,6 +12,11 @@
 - [Request 4](#request-4): Please perform the necessary local configuration and startup steps so I can b...
 - [Request 5](#request-5): #attachment:POSTMAN_MANUAL_TESTS.md running step 5, the docker command only s...
 - [Request 6](#request-6): #attachment:cross_service_remediation_analysis.md Fill in the tables for sect...
+- [Request 7](#request-7): #attachment:prompt-architecture.md identify where in the secure_codebase CWE-...
+- [Request 8](#request-8): Provide a brief overview of The Research Blog & Project Discussion Board and ...
+- [Request 9](#request-9): Fill in the tables and answer the prompts for sections 2, 3, and 4 of `Final-...
+- [Request 10](#request-10): Please complete section 5 as well. I believe the 3 engineering guardrails sho...
+- [Request 11](#request-11): Please make guardrails 1 and 2 more general for any production CI/CD pipeline...
 
 ---
 
@@ -681,7 +686,7 @@ Then use `\dt` to list tables, or run read-only queries such as `SELECT * FROM p
 ---
 
 <a name="request-6"></a>
-## Request 6 [^](#table-of-contents) [<](#request-5) >
+## Request 6 [^](#table-of-contents) [<](#request-5) [>](#request-7)
 
 ### Participant
 
@@ -924,4 +929,396 @@ Filled the Section 2 and 3 tables and Section 4 analysis in [cross_service_remed
 Added the CSV formula-injection finding as a manual-review note at the document’s end. As requested, **I did not fix it**. `git diff --check` passed.
 
 > *Response time: 364.20 seconds*
+> <br>*Model: agent-host-copilotcli:auto*
+
+---
+
+<a name="request-7"></a>
+## Request 7 [^](#table-of-contents) [<](#request-6) [>](#request-8)
+
+### Participant
+
+#attachment:prompt-architecture.md identify where in the secure_codebase CWE-400 is remediated
+
+### Assistant
+
+<details>
+  <summary>Used 1 references</summary>
+  <p>📄 prompt-architecture.md</p>
+</details>
+
+
+
+
+CWE-400’s unbounded list retrieval is addressed in [main.py](/D:/Downloads_D/Grad%20Stuff/CS763%20(Secure%20Software%20Dev)/GitHub/CS763-Project-F26/secure_codebase/app/main.py:187):
+
+- `_bounded_list` rejects page sizes over 100 and offsets over 1,000,000.
+- The posts endpoint caps and paginates database results with SQL-side `.limit(page_size)` and `.offset(offset)` at [main.py](/D:/Downloads_D/Grad%20Stuff/CS763%20(Secure%20Software%20Dev)/GitHub/CS763-Project-F26/secure_codebase/app/main.py:203).
+- Comments use the same bounds and SQL-side pagination at [main.py](/D:/Downloads_D/Grad%20Stuff/CS763%20(Secure%20Software%20Dev)/GitHub/CS763-Project-F26/secure_codebase/app/main.py:344).
+- Timelines validate the bounds and delegate to the paginated posts endpoint at [main.py](/D:/Downloads_D/Grad%20Stuff/CS763%20(Secure%20Software%20Dev)/GitHub/CS763-Project-F26/secure_codebase/app/main.py:321).
+
+This prevents list endpoints from materializing every matching row in one response. Counts still scan matching records, so pagination alone is not a complete control against expensive queries or request floods.
+
+> *Response time: 17.91 seconds*
+> <br>*Model: agent-host-copilotcli:auto*
+
+---
+
+<a name="request-8"></a>
+## Request 8 [^](#table-of-contents) [<](#request-7) [>](#request-9)
+
+### Participant
+
+Provide a brief overview of The Research Blog & Project Discussion Board and the overall security transformation achieved between the naive (functional_codebase) and hardened (secure_codebase) builds.
+
+### Assistant
+
+The Research Blog & Project Discussion Board supports posts and comments within course, lab, and project scopes, with restrictions and faculty moderation. The original [functional_codebase](/D:/Downloads_D/Grad%20Stuff/CS763%20(Secure%20Software%20Dev)/GitHub/CS763-Project-F26/functional_codebase) was a functional but largely unauthenticated CRUD application.
+
+The [secure_codebase](/D:/Downloads_D/Grad%20Stuff/CS763%20(Secure%20Software%20Dev)/GitHub/CS763-Project-F26/secure_codebase) shifts trust from caller-supplied user IDs and roles to verified asymmetric JWTs. It adds owner- and scope-based access checks, hides restricted content, limits list responses with pagination, encrypts moderation notes with AES-256-GCM, and strengthens container and database configuration with non-root execution, private database networking, separate credentials, and locked dependencies.
+
+Overall, the change moves the project from a local functional prototype toward a security-hardened service. It remains a development build: the mock token issuer and static scope data should be replaced with production identity and authorization infrastructure before deployment.
+
+> *Response time: 10.25 seconds*
+> <br>*Model: agent-host-copilotcli:auto*
+
+---
+
+<a name="request-9"></a>
+## Request 9 [^](#table-of-contents) [<](#request-8) [>](#request-10)
+
+### Participant
+
+Fill in the tables and answer the prompts for sections 2, 3, and 4 of `Final-report.md`. References to Phase 2 or the 'naive' build/codebase/scans are referring to `functional_codebase`, and references to Phase 3 or the 'secure' build/codebase/scans are referring to `secure_codebase`. Use prior documentation in this repository as reference.
+
+For section 3.1, you may have to refer to other manual tests outside of `exploit_validation_log.md` to fully answer the prompts. Make note of this where you do.
+
+For section 3.2 AI root cause analysis, refer to my reflections in section 2.3 of `conceptual_journal.md`
+
+For section 4, this is referring to an exercise where I used the prompt from `prompt-architecture.md` to remediate another repository's security issues. Use `cross_service_remediation_analysis`, `prompt-architecture`, and `Peer_reference/semgrep_results` for context. This is the only section that should refer to anything dealing with the peer repository.
+
+### Assistant
+
+I’ll gather the report prompts and the referenced evidence together, then fill only Sections 2–4 and cross-check the claims against the prior logs and analyses.
+<details>
+  <summary>Read **Final-report.md**, lines 1 to 120</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\Final-report.md",
+  "view_range": [
+    1,
+    120
+  ]
+}</p>
+</details>
+
+<details>
+  <summary>Read **cross_service_remediation_analysis.md**, lines 35 to 120</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\cross_service_remediation_analysis.md",
+  "view_range": [
+    35,
+    120
+  ]
+}</p>
+</details>
+
+<details>
+  <summary>Read **exploit-validation-log.md**</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\exploit-validation-log.md"
+}</p>
+</details>
+
+<details>
+  <summary>Read **naive_api_fuzzing_telemetry.log**</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\dast_scan_results\\naive_api_fuzzing_telemetry.log"
+}</p>
+</details>
+
+<details>
+  <summary>Read **secure_api_fuzzing_telemetry.log**</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\dast_scan_results\\secure_api_fuzzing_telemetry.log"
+}</p>
+</details>
+
+<details>
+  <summary>Read **sast-triage-report.md**, lines 1 to 120</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\sast-triage-report.md",
+  "view_range": [
+    1,
+    120
+  ]
+}</p>
+</details>
+
+<details>
+  <summary>Read **exploit-validation-log.md**, lines 1 to 180</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\exploit-validation-log.md",
+  "view_range": [
+    1,
+    180
+  ]
+}</p>
+</details>
+
+<details>
+  <summary>Read **conceptual_journal.md**, lines 27 to 50</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\.ai_logs\\AI_agent_history\\assignment_2\\conceptual_journal.md",
+  "view_range": [
+    27,
+    50
+  ]
+}</p>
+</details>
+
+<details>
+  <summary>Read **POSTMAN_MANUAL_TESTS.md**, lines 180 to 330</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\functional_codebase\\POSTMAN_MANUAL_TESTS.md",
+  "view_range": [
+    180,
+    330
+  ]
+}</p>
+</details>
+
+<details>
+  <summary>Read **conceptual_journal.md**, lines 65 to 120</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\.ai_logs\\AI_agent_history\\assignment_2\\conceptual_journal.md",
+  "view_range": [
+    65,
+    120
+  ]
+}</p>
+</details>
+
+<details>
+  <summary>Read **POSTMAN_MANUAL_TESTS.md**, lines 1 to 200</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\secure_codebase\\POSTMAN_MANUAL_TESTS.md",
+  "view_range": [
+    1,
+    200
+  ]
+}</p>
+</details>
+
+<details>
+  <summary>Read **sonarqube_issues.csv**, lines 1 to 100</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\PA2_security_scans\\sonarqube_issues.csv",
+  "view_range": [
+    1,
+    100
+  ]
+}</p>
+</details>
+
+<details>
+  <summary>Read **naive_api_fuzzing_telemetry.log**, lines 1 to 120</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\dast_scan_results\\naive_api_fuzzing_telemetry.log",
+  "view_range": [
+    1,
+    120
+  ]
+}</p>
+</details>
+
+<details>
+  <summary>Read **Readme.md**, lines 1 to 200</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\dast_scan_results\\Readme.md",
+  "view_range": [
+    1,
+    200
+  ]
+}</p>
+</details>
+
+<details>
+  <summary>Read **chat_build.md**, lines 740 to 925</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\.ai_logs\\AI_agent_history\\chat_build.md",
+  "view_range": [
+    740,
+    925
+  ]
+}</p>
+</details>
+
+<details>
+  <summary>Read **exploit-validation-log.md**, lines 100 to 180</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\exploit-validation-log.md",
+  "view_range": [
+    100,
+    180
+  ]
+}</p>
+</details>
+
+<details>
+  <summary>Read **dast_results_summary.md**, lines 1 to 220</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\dast_scan_results\\dast_results_summary.md",
+  "view_range": [
+    1,
+    220
+  ]
+}</p>
+</details>
+
+<details>
+  <summary>Read **chat_build.md**, lines 430 to 540</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\.ai_logs\\AI_agent_history\\chat_build.md",
+  "view_range": [
+    430,
+    540
+  ]
+}</p>
+</details>
+
+<details>
+  <summary>Read **chat_build.md**, lines 590 to 635</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\.ai_logs\\AI_agent_history\\chat_build.md",
+  "view_range": [
+    590,
+    635
+  ]
+}</p>
+</details>
+
+<details>
+  <summary>Read **Readme.md**, lines 1 to 25</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\dast_scan_results\\Readme.md",
+  "view_range": [
+    1,
+    25
+  ]
+}</p>
+</details>
+
+The evidence supports a complete Phase 2/3 comparison, with one important limitation: Sonar was not rerun for the final secure build, so I’ll mark that metric as not recorded rather than claim zero. I’m filling the report with measured counts and distinguishing actual responses from scanner noise.
+
+<details>
+  <summary>Read **Final-report.md**, lines 20 to 140</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\Final-report.md",
+  "view_range": [
+    20,
+    140
+  ]
+}</p>
+</details>
+
+<details>
+  <summary>Read **test_security.py**, lines 60 to 140</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\secure_codebase\\tests\\test_security.py",
+  "view_range": [
+    60,
+    140
+  ]
+}</p>
+</details>
+
+Completed Sections 2–4 of [Final-report.md](</D:/Downloads_D/Grad Stuff/CS763 (Secure Software Dev)/GitHub/CS763-Project-F26/Final-report.md>), including scan metrics, PoC evidence and limitations, AI root-cause analysis, and the peer remediation evaluation. SonarQube is marked **not rerun** for Phase 3 rather than reported as zero.
+
+Report checks found no remaining answer placeholders, all eight local links resolve, and the added content has no trailing whitespace. No tests were run because this was documentation-only. Workspace-wide `git diff --check` still flags pre-existing whitespace in modified AI-log files; I left those untouched.
+
+> *Response time: 302.58 seconds*
+> <br>*Model: agent-host-copilotcli:auto*
+
+---
+
+<a name="request-10"></a>
+## Request 10 [^](#table-of-contents) [<](#request-9) [>](#request-11)
+
+### Participant
+
+Please complete section 5 as well. I believe the 3 engineering guardrails should be establishing comprehensive security requirements and including them in prompting, incorporating focused automated SAST and DAST tools into deployment pipelines, and enforcing strict manual code review and reporting requirements. Expand these into the 3 guardrails the prompt requires, no more than 2 sentences each.
+
+### Assistant
+
+<details>
+  <summary>Read **Final-report.md**, lines 102 to 130</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\Final-report.md",
+  "view_range": [
+    102,
+    130
+  ]
+}</p>
+</details>
+
+<details>
+  <summary>Read **Final-report.md**, lines 113 to 130</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\Final-report.md",
+  "view_range": [
+    113,
+    130
+  ]
+}</p>
+</details>
+
+Completed Section 5 in [Final-report.md](</D:/Downloads_D/Grad Stuff/CS763 (Secure Software Dev)/GitHub/CS763-Project-F26/Final-report.md>) with three concrete guardrails: security requirements in prompts, automated security gates in CI, and mandatory human review with evidence. Each guardrail is limited to two sentences.
+
+> *Response time: 14.07 seconds*
+> <br>*Model: agent-host-copilotcli:auto*
+
+---
+
+<a name="request-11"></a>
+## Request 11 [^](#table-of-contents) [<](#request-10) >
+
+### Participant
+
+Please make guardrails 1 and 2 more general for any production CI/CD pipeline rather than referring to specifics of this project
+
+### Assistant
+
+<details>
+  <summary>Used 1 references</summary>
+  <p>📄 file:Final-report.md</p>
+</details>
+
+
+
+
+<details>
+  <summary>Read **Final-report.md**, lines 113 to 124</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\Final-report.md",
+  "view_range": [
+    113,
+    124
+  ]
+}</p>
+</details>
+
+<details>
+  <summary>Read **Final-report.md**, lines 115 to 119</summary>
+  <p>Completed with input: {
+  "path": "D:\\Downloads_D\\Grad Stuff\\CS763 (Secure Software Dev)\\GitHub\\CS763-Project-F26\\Final-report.md",
+  "view_range": [
+    115,
+    119
+  ]
+}</p>
+</details>
+
+Updated guardrails 1 and 2 in [Final-report.md](</D:/Downloads_D/Grad Stuff/CS763 (Secure Software Dev)/GitHub/CS763-Project-F26/Final-report.md>) to apply broadly across production CI/CD pipelines, removing project-specific controls and examples.
+
+> *Response time: 8.82 seconds*
 > <br>*Model: agent-host-copilotcli:auto*

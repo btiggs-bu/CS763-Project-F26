@@ -1,0 +1,1168 @@
+{
+  "tool": "ffuf",
+  "version": "2.1.0",
+  "generated_at": "2026-12-12T00:28:14.076961+00:00",
+  "service": "functional_codebase",
+  "target": "http://127.0.0.1:18000",
+  "openapi_definition": "http://127.0.0.1:18000/openapi.json",
+  "execution": {
+    "threads": 2,
+    "rate_limit_per_second": 4,
+    "timeout_seconds": 10,
+    "max_time_seconds_per_ffuf_run": 180,
+    "matcher": "all HTTP statuses",
+    "isolated_disposable_database": true
+  },
+  "assumptions": [
+    "Use declared title 1-200, post/comment content 1-10,000/1-5,000, tag length 1-50, positive IDs, required fields and enum constraints.",
+    "Assume whitespace-only text is invalid; functional schemas may accept it because they do not strip whitespace.",
+    "Functional tags declare uniqueness and per-tag max length but no list-count maximum; 21 unique tags are assumed valid.",
+    "Unknown/out-of-range positive IDs should return client errors, not HTTP 500."
+  ],
+  "runs": [
+    {
+      "name": "openapi-route-probe",
+      "method": "GET",
+      "path": "/FUZZ",
+      "auth_role": null,
+      "request_count": 15,
+      "results": [
+        {
+          "case": "openapi-route-/health",
+          "field": null,
+          "value_length": 7,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 20,
+          "duration_ms": 10.89,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/health/db",
+          "field": null,
+          "value_length": 10,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 20,
+          "duration_ms": 4.12,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/users",
+          "field": null,
+          "value_length": 13,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 991,
+          "duration_ms": 9.75,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/users/{user_id}",
+          "field": null,
+          "value_length": 15,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 241,
+          "duration_ms": 16.47,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/threads",
+          "field": null,
+          "value_length": 27,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 1783,
+          "duration_ms": 14.52,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/threads/{thread_id}",
+          "field": null,
+          "value_length": 29,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 281,
+          "duration_ms": 16.83,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts",
+          "field": null,
+          "value_length": 25,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 977,
+          "duration_ms": 23.28,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}",
+          "field": null,
+          "value_length": 27,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 265,
+          "duration_ms": 11.69,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}/report",
+          "field": null,
+          "value_length": 34,
+          "expected_status": null,
+          "actual_status": 405,
+          "response_bytes": 31,
+          "duration_ms": 4.52,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}/moderation",
+          "field": null,
+          "value_length": 38,
+          "expected_status": null,
+          "actual_status": 405,
+          "response_bytes": 31,
+          "duration_ms": 2.41,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}/comments",
+          "field": null,
+          "value_length": 36,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 249,
+          "duration_ms": 36.3,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}/comments/{comment_id}",
+          "field": null,
+          "value_length": 38,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 225,
+          "duration_ms": 4.45,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}/comments/{comment_id}/report",
+          "field": null,
+          "value_length": 45,
+          "expected_status": null,
+          "actual_status": 405,
+          "response_bytes": 31,
+          "duration_ms": 1.91,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}/comments/{comment_id}/moderation",
+          "field": null,
+          "value_length": 49,
+          "expected_status": null,
+          "actual_status": 405,
+          "response_bytes": 31,
+          "duration_ms": 1.98,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/scopes/{thread_type}/{thread_id}/timeline",
+          "field": null,
+          "value_length": 45,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 289,
+          "duration_ms": 44.14,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "post-create-boundaries",
+      "method": "POST",
+      "path": "/api/v1/discussions/posts",
+      "auth_role": null,
+      "request_count": 29,
+      "results": [
+        {
+          "case": "title-empty",
+          "field": "title",
+          "value_length": 0,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 14.8,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "title-minimum-1",
+          "field": "title",
+          "value_length": 1,
+          "expected_status": [
+            201
+          ],
+          "actual_status": 201,
+          "response_bytes": 258,
+          "duration_ms": 22.58,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "title-maximum-200",
+          "field": "title",
+          "value_length": 200,
+          "expected_status": [
+            201
+          ],
+          "actual_status": 201,
+          "response_bytes": 457,
+          "duration_ms": 20.16,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "title-over-maximum-201",
+          "field": "title",
+          "value_length": 201,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 8.77,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "title-null",
+          "field": "title",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 6.66,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "title-wrong-type",
+          "field": "title",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 3.05,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "title-whitespace-only",
+          "field": "title",
+          "value_length": 3,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 201,
+          "response_bytes": 260,
+          "duration_ms": 24.08,
+          "matched_expectation": false,
+          "assumption": "Assume whitespace-only text should be rejected; functional input schemas may accept it."
+        },
+        {
+          "case": "title-missing",
+          "field": "title",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 3.07,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-empty",
+          "field": "content",
+          "value_length": 0,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 9.79,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-minimum-1",
+          "field": "content",
+          "value_length": 1,
+          "expected_status": [
+            201
+          ],
+          "actual_status": 201,
+          "response_bytes": 252,
+          "duration_ms": 23.17,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-maximum-10000",
+          "field": "content",
+          "value_length": 10000,
+          "expected_status": [
+            201
+          ],
+          "actual_status": 201,
+          "response_bytes": 10251,
+          "duration_ms": 44.39,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-over-maximum-10001",
+          "field": "content",
+          "value_length": 10001,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 10.7,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-null",
+          "field": "content",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 3.12,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-wrong-type",
+          "field": "content",
+          "value_length": 0,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 2.96,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "post-type-invalid",
+          "field": "post_type",
+          "value_length": 7,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 10.95,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "thread-id-zero",
+          "field": "thread_id",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 2.95,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "thread-id-negative",
+          "field": "thread_id",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 11.84,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "thread-id-wrong-type",
+          "field": "thread_id",
+          "value_length": 10,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 11.09,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "thread-id-unknown",
+          "field": "thread_id",
+          "value_length": null,
+          "expected_status": [
+            404,
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 170,
+          "duration_ms": 14.91,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "thread-id-int32-overflow",
+          "field": "thread_id",
+          "value_length": null,
+          "expected_status": [
+            400,
+            404,
+            422
+          ],
+          "actual_status": 500,
+          "response_bytes": 172,
+          "duration_ms": 14.18,
+          "matched_expectation": false,
+          "assumption": "Assume unknown/out-of-range positive IDs fail safely as client errors, not 500."
+        },
+        {
+          "case": "user-id-zero",
+          "field": "user_id",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 2.96,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "user-id-unknown",
+          "field": "user_id",
+          "value_length": null,
+          "expected_status": [
+            404,
+            409,
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 180,
+          "duration_ms": 5.05,
+          "matched_expectation": true,
+          "assumption": "Assume invalid foreign-key references are client errors."
+        },
+        {
+          "case": "tag-length-50",
+          "field": "tags",
+          "value_length": 1,
+          "expected_status": [
+            201
+          ],
+          "actual_status": 201,
+          "response_bytes": 322,
+          "duration_ms": 24.87,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "tag-length-51",
+          "field": "tags",
+          "value_length": 1,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 3.24,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "duplicate-tags",
+          "field": "tags",
+          "value_length": 2,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 9.48,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "tags-21-no-schema-count-cap",
+          "field": "tags",
+          "value_length": 21,
+          "expected_status": [
+            201
+          ],
+          "actual_status": 201,
+          "response_bytes": 449,
+          "duration_ms": 52.85,
+          "matched_expectation": true,
+          "assumption": "No functional list-count maximum is documented; 21 unique tags are assumed valid."
+        },
+        {
+          "case": "malformed-json",
+          "field": "body",
+          "value_length": 9,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 2.53,
+          "matched_expectation": true,
+          "assumption": "Malformed JSON should return a client error."
+        },
+        {
+          "case": "top-level-null",
+          "field": "body",
+          "value_length": 4,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 10.72,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "top-level-array",
+          "field": "body",
+          "value_length": 2,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 11.16,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "comment-create-boundaries",
+      "method": "POST",
+      "path": "/api/v1/discussions/posts/3/comments",
+      "auth_role": null,
+      "request_count": 11,
+      "results": [
+        {
+          "case": "comment-empty",
+          "field": "content",
+          "value_length": 0,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 16.99,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "comment-minimum-1",
+          "field": "content",
+          "value_length": 1,
+          "expected_status": [
+            201
+          ],
+          "actual_status": 201,
+          "response_bytes": 214,
+          "duration_ms": 21.88,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "comment-maximum-5000",
+          "field": "content",
+          "value_length": 5000,
+          "expected_status": [
+            201
+          ],
+          "actual_status": 201,
+          "response_bytes": 5213,
+          "duration_ms": 54.99,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "comment-over-maximum-5001",
+          "field": "content",
+          "value_length": 5001,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 9.38,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "comment-null",
+          "field": "content",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 3.12,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "comment-wrong-type",
+          "field": "content",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 2.81,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "comment-whitespace-only",
+          "field": "content",
+          "value_length": 3,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 201,
+          "response_bytes": 216,
+          "duration_ms": 21.94,
+          "matched_expectation": false,
+          "assumption": "Assume whitespace-only comments are invalid; functional schemas may accept them."
+        },
+        {
+          "case": "comment-missing",
+          "field": "content",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 3.11,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "comment-user-id-zero",
+          "field": "user_id",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 7.65,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "parent-id-zero",
+          "field": "p_comment_id",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 3.09,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "malformed-json",
+          "field": "body",
+          "value_length": 9,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 2.82,
+          "matched_expectation": true,
+          "assumption": "Malformed JSON should return a client error."
+        }
+      ]
+    },
+    {
+      "name": "post-update-boundaries",
+      "method": "PATCH",
+      "path": "/api/v1/discussions/posts/3",
+      "auth_role": null,
+      "request_count": 8,
+      "results": [
+        {
+          "case": "empty-patch",
+          "field": "body",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 4.53,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "title-empty",
+          "field": "title",
+          "value_length": 0,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 11.76,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "title-max-200",
+          "field": "title",
+          "value_length": 200,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 456,
+          "duration_ms": 22.2,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "title-over-201",
+          "field": "title",
+          "value_length": 201,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 7.26,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "title-null",
+          "field": "title",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 3.92,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-max-10000",
+          "field": "content",
+          "value_length": 10000,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 10438,
+          "duration_ms": 16.86,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-over-10001",
+          "field": "content",
+          "value_length": 10001,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 10.29,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "owner-sub-extra",
+          "field": "owner_sub",
+          "value_length": 10,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 10.53,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "comment-update-boundaries",
+      "method": "PATCH",
+      "path": "/api/v1/discussions/posts/3/comments/5",
+      "auth_role": null,
+      "request_count": 5,
+      "results": [
+        {
+          "case": "empty-patch",
+          "field": "body",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 2.59,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-min-1",
+          "field": "content",
+          "value_length": 1,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 214,
+          "duration_ms": 8.82,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-max-5000",
+          "field": "content",
+          "value_length": 5000,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 5213,
+          "duration_ms": 12.94,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-over-5001",
+          "field": "content",
+          "value_length": 5001,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 11.13,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-null",
+          "field": "content",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 10.14,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "thread-id-query-boundaries",
+      "method": "GET",
+      "path": "/api/v1/discussions/posts?thread_id=FUZZ",
+      "auth_role": null,
+      "request_count": 6,
+      "results": [
+        {
+          "case": "thread_id-1",
+          "field": "thread_id",
+          "value_length": 1,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 22718,
+          "duration_ms": 10.13,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "thread_id-2",
+          "field": "thread_id",
+          "value_length": 1,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 2.82,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "thread_id-3",
+          "field": "thread_id",
+          "value_length": 2,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 6.76,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "thread_id-4",
+          "field": "thread_id",
+          "value_length": 10,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 2.74,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "thread_id-5",
+          "field": "thread_id",
+          "value_length": 10,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 24,
+          "duration_ms": 13.12,
+          "matched_expectation": true,
+          "assumption": "Unknown ID should not cause server error."
+        },
+        {
+          "case": "thread_id-6",
+          "field": "thread_id",
+          "value_length": 10,
+          "expected_status": [
+            400,
+            404,
+            422
+          ],
+          "actual_status": 500,
+          "response_bytes": 172,
+          "duration_ms": 7.28,
+          "matched_expectation": false,
+          "assumption": "Assume out-of-range IDs fail safely."
+        }
+      ]
+    },
+    {
+      "name": "post-id-path-boundaries",
+      "method": "GET",
+      "path": "/api/v1/discussions/posts/FUZZ",
+      "auth_role": null,
+      "request_count": 6,
+      "results": [
+        {
+          "case": "post_id-1",
+          "field": "post_id",
+          "value_length": 1,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 10438,
+          "duration_ms": 18.59,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "post_id-2",
+          "field": "post_id",
+          "value_length": 1,
+          "expected_status": [
+            404,
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 3.88,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "post_id-3",
+          "field": "post_id",
+          "value_length": 2,
+          "expected_status": [
+            404,
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 3.21,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "post_id-4",
+          "field": "post_id",
+          "value_length": 3,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 174,
+          "duration_ms": 1.98,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "post_id-5",
+          "field": "post_id",
+          "value_length": 10,
+          "expected_status": [
+            404
+          ],
+          "actual_status": 404,
+          "response_bytes": 172,
+          "duration_ms": 10.78,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "post_id-6",
+          "field": "post_id",
+          "value_length": 10,
+          "expected_status": [
+            400,
+            404,
+            422
+          ],
+          "actual_status": 500,
+          "response_bytes": 172,
+          "duration_ms": 6.05,
+          "matched_expectation": false,
+          "assumption": "Assume out-of-range IDs fail safely."
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "requests": 80,
+    "responses_by_status": {
+      "200": 18,
+      "405": 4,
+      "422": 44,
+      "201": 10,
+      "500": 3,
+      "404": 1
+    },
+    "http_500_responses": 3,
+    "unexpected_cases": [
+      {
+        "run": "post-create-boundaries",
+        "case": "title-whitespace-only",
+        "expected": [
+          422
+        ],
+        "actual": 201
+      },
+      {
+        "run": "post-create-boundaries",
+        "case": "thread-id-int32-overflow",
+        "expected": [
+          400,
+          404,
+          422
+        ],
+        "actual": 500
+      },
+      {
+        "run": "comment-create-boundaries",
+        "case": "comment-whitespace-only",
+        "expected": [
+          422
+        ],
+        "actual": 201
+      },
+      {
+        "run": "thread-id-query-boundaries",
+        "case": "thread_id-6",
+        "expected": [
+          400,
+          404,
+          422
+        ],
+        "actual": 500
+      },
+      {
+        "run": "post-id-path-boundaries",
+        "case": "post_id-6",
+        "expected": [
+          400,
+          404,
+          422
+        ],
+        "actual": 500
+      }
+    ]
+  }
+}

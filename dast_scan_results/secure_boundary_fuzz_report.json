@@ -1,0 +1,1734 @@
+{
+  "tool": "ffuf",
+  "version": "2.1.0",
+  "generated_at": "2026-12-12T00:28:14.076961+00:00",
+  "service": "secure_codebase",
+  "target": "http://127.0.0.1:18100",
+  "openapi_definition": "http://127.0.0.1:18100/openapi.json",
+  "execution": {
+    "threads": 2,
+    "rate_limit_per_second": 4,
+    "timeout_seconds": 10,
+    "max_time_seconds_per_ffuf_run": 180,
+    "matcher": "all HTTP statuses; final empty-body DELETE verification used 200-599",
+    "isolated_disposable_database": true
+  },
+  "assumptions": [
+    "Use declared post title 1-200, post content 1-10,000, comment 1-5,000, tag list max 20/tag max 40, moderation note 1-2,000.",
+    "Assume whitespace-only text is invalid; secure InputModel strips whitespace.",
+    "Assume missing/null/wrong-type fields and request-body owner/moderator identity fields are rejected with 422.",
+    "Unknown/out-of-range IDs should return client errors, not HTTP 500.",
+    "Authorization: author/admin may edit/delete; faculty/admin may moderate or create announcements."
+  ],
+  "runs": [
+    {
+      "name": "openapi-route-probe-student",
+      "method": "GET",
+      "path": "/FUZZ",
+      "auth_role": "student",
+      "request_count": 8,
+      "results": [
+        {
+          "case": "openapi-route-/health",
+          "field": null,
+          "value_length": 7,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 15,
+          "duration_ms": 9.11,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts",
+          "field": null,
+          "value_length": 25,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 376,
+          "duration_ms": 30.63,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}",
+          "field": null,
+          "value_length": 27,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 352,
+          "duration_ms": 5.86,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}/moderation",
+          "field": null,
+          "value_length": 38,
+          "expected_status": null,
+          "actual_status": 405,
+          "response_bytes": 31,
+          "duration_ms": 2.52,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/scopes/{thread_type}/{thread_id}/timeline",
+          "field": null,
+          "value_length": 48,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 376,
+          "duration_ms": 11.22,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}/comments",
+          "field": null,
+          "value_length": 36,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 301,
+          "duration_ms": 9.4,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}/comments/{comment_id}",
+          "field": null,
+          "value_length": 38,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 277,
+          "duration_ms": 6.63,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}/comments/{comment_id}/moderation",
+          "field": null,
+          "value_length": 49,
+          "expected_status": null,
+          "actual_status": 405,
+          "response_bytes": 31,
+          "duration_ms": 7.75,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "openapi-route-probe-faculty_instructor",
+      "method": "GET",
+      "path": "/FUZZ",
+      "auth_role": "faculty_instructor",
+      "request_count": 8,
+      "results": [
+        {
+          "case": "openapi-route-/health",
+          "field": null,
+          "value_length": 7,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 15,
+          "duration_ms": 3.2,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts",
+          "field": null,
+          "value_length": 25,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 376,
+          "duration_ms": 15.56,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}",
+          "field": null,
+          "value_length": 27,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 352,
+          "duration_ms": 6.52,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}/moderation",
+          "field": null,
+          "value_length": 38,
+          "expected_status": null,
+          "actual_status": 405,
+          "response_bytes": 31,
+          "duration_ms": 2.16,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/scopes/{thread_type}/{thread_id}/timeline",
+          "field": null,
+          "value_length": 48,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 376,
+          "duration_ms": 31.19,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}/comments",
+          "field": null,
+          "value_length": 36,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 301,
+          "duration_ms": 33.55,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}/comments/{comment_id}",
+          "field": null,
+          "value_length": 38,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 277,
+          "duration_ms": 20.05,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}/comments/{comment_id}/moderation",
+          "field": null,
+          "value_length": 49,
+          "expected_status": null,
+          "actual_status": 405,
+          "response_bytes": 31,
+          "duration_ms": 2.43,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "openapi-route-probe-admin",
+      "method": "GET",
+      "path": "/FUZZ",
+      "auth_role": "admin",
+      "request_count": 8,
+      "results": [
+        {
+          "case": "openapi-route-/health",
+          "field": null,
+          "value_length": 7,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 15,
+          "duration_ms": 3.5,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts",
+          "field": null,
+          "value_length": 25,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 376,
+          "duration_ms": 11.49,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}",
+          "field": null,
+          "value_length": 27,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 352,
+          "duration_ms": 19.54,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}/moderation",
+          "field": null,
+          "value_length": 38,
+          "expected_status": null,
+          "actual_status": 405,
+          "response_bytes": 31,
+          "duration_ms": 2.13,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/scopes/{thread_type}/{thread_id}/timeline",
+          "field": null,
+          "value_length": 48,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 376,
+          "duration_ms": 20.38,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}/comments",
+          "field": null,
+          "value_length": 36,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 301,
+          "duration_ms": 27.56,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}/comments/{comment_id}",
+          "field": null,
+          "value_length": 38,
+          "expected_status": null,
+          "actual_status": 200,
+          "response_bytes": 277,
+          "duration_ms": 9.58,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "openapi-route-/api/v1/discussions/posts/{post_id}/comments/{comment_id}/moderation",
+          "field": null,
+          "value_length": 49,
+          "expected_status": null,
+          "actual_status": 405,
+          "response_bytes": 31,
+          "duration_ms": 5.36,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "post-create-boundaries",
+      "method": "POST",
+      "path": "/api/v1/discussions/posts",
+      "auth_role": "student",
+      "request_count": 30,
+      "results": [
+        {
+          "case": "title-empty",
+          "field": "title",
+          "value_length": 0,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 145,
+          "duration_ms": 7.62,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "title-minimum-1",
+          "field": "title",
+          "value_length": 1,
+          "expected_status": [
+            201
+          ],
+          "actual_status": 201,
+          "response_bytes": 338,
+          "duration_ms": 11.97,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "title-maximum-200",
+          "field": "title",
+          "value_length": 200,
+          "expected_status": [
+            201
+          ],
+          "actual_status": 201,
+          "response_bytes": 537,
+          "duration_ms": 15.51,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "title-over-maximum-201",
+          "field": "title",
+          "value_length": 201,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 349,
+          "duration_ms": 5.52,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "title-null",
+          "field": "title",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 110,
+          "duration_ms": 15.49,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "title-wrong-type",
+          "field": "title",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 109,
+          "duration_ms": 3.48,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "title-whitespace-only",
+          "field": "title",
+          "value_length": 3,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 148,
+          "duration_ms": 4.13,
+          "matched_expectation": true,
+          "assumption": "Assume whitespace-only text should be rejected; functional input schemas may accept it."
+        },
+        {
+          "case": "title-missing",
+          "field": "title",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 171,
+          "duration_ms": 4.17,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-empty",
+          "field": "content",
+          "value_length": 0,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 147,
+          "duration_ms": 3.83,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-minimum-1",
+          "field": "content",
+          "value_length": 1,
+          "expected_status": [
+            201
+          ],
+          "actual_status": 201,
+          "response_bytes": 332,
+          "duration_ms": 29.2,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-maximum-10000",
+          "field": "content",
+          "value_length": 10000,
+          "expected_status": [
+            201
+          ],
+          "actual_status": 201,
+          "response_bytes": 10331,
+          "duration_ms": 8.56,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-over-maximum-10001",
+          "field": "content",
+          "value_length": 10001,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 10155,
+          "duration_ms": 14.1,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-null",
+          "field": "content",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 112,
+          "duration_ms": 3.54,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-wrong-type",
+          "field": "content",
+          "value_length": 0,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 110,
+          "duration_ms": 4.43,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "post-type-invalid",
+          "field": "post_type",
+          "value_length": 7,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 189,
+          "duration_ms": 10.81,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "thread-id-zero",
+          "field": "thread_id",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 127,
+          "duration_ms": 15.4,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "thread-id-negative",
+          "field": "thread_id",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 128,
+          "duration_ms": 12.19,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "thread-id-wrong-type",
+          "field": "thread_id",
+          "value_length": 10,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 161,
+          "duration_ms": 6.1,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "thread-id-unknown",
+          "field": "thread_id",
+          "value_length": null,
+          "expected_status": [
+            404,
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 50,
+          "duration_ms": 17.39,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "thread-id-int32-overflow",
+          "field": "thread_id",
+          "value_length": null,
+          "expected_status": [
+            400,
+            404,
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 50,
+          "duration_ms": 5.07,
+          "matched_expectation": true,
+          "assumption": "Assume unknown/out-of-range positive IDs fail safely as client errors, not 500."
+        },
+        {
+          "case": "tags-20-maximum",
+          "field": "tags",
+          "value_length": 20,
+          "expected_status": [
+            201
+          ],
+          "actual_status": 201,
+          "response_bytes": 519,
+          "duration_ms": 13.41,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "tags-over-maximum-21",
+          "field": "tags",
+          "value_length": 21,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 373,
+          "duration_ms": 7.88,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "tag-length-40",
+          "field": "tags",
+          "value_length": 1,
+          "expected_status": [
+            201
+          ],
+          "actual_status": 201,
+          "response_bytes": 392,
+          "duration_ms": 34.82,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "tag-length-41",
+          "field": "tags",
+          "value_length": 1,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 203,
+          "duration_ms": 9.47,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "duplicate-tags-case-insensitive",
+          "field": "tags",
+          "value_length": 2,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 139,
+          "duration_ms": 15.99,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "owner-sub-extra-field",
+          "field": "owner_sub",
+          "value_length": 10,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 126,
+          "duration_ms": 3.53,
+          "matched_expectation": true,
+          "assumption": "Identity must be taken from JWT claims."
+        },
+        {
+          "case": "author-sub-extra-field",
+          "field": "author_sub",
+          "value_length": 10,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 127,
+          "duration_ms": 15.34,
+          "matched_expectation": true,
+          "assumption": "Identity must be taken from JWT claims."
+        },
+        {
+          "case": "malformed-json",
+          "field": "body",
+          "value_length": 9,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 158,
+          "duration_ms": 1.6,
+          "matched_expectation": true,
+          "assumption": "Malformed JSON should return a client error."
+        },
+        {
+          "case": "top-level-null",
+          "field": "body",
+          "value_length": 4,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 149,
+          "duration_ms": 5.3,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "top-level-array",
+          "field": "body",
+          "value_length": 2,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 147,
+          "duration_ms": 13.82,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "comment-create-boundaries",
+      "method": "POST",
+      "path": "/api/v1/discussions/posts/1/comments",
+      "auth_role": "student",
+      "request_count": 11,
+      "results": [
+        {
+          "case": "comment-empty",
+          "field": "content",
+          "value_length": 0,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 147,
+          "duration_ms": 3.91,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "comment-minimum-1",
+          "field": "content",
+          "value_length": 1,
+          "expected_status": [
+            201
+          ],
+          "actual_status": 201,
+          "response_bytes": 259,
+          "duration_ms": 9.48,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "comment-maximum-5000",
+          "field": "content",
+          "value_length": 5000,
+          "expected_status": [
+            201
+          ],
+          "actual_status": 201,
+          "response_bytes": 5258,
+          "duration_ms": 31.59,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "comment-over-maximum-5001",
+          "field": "content",
+          "value_length": 5001,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 5153,
+          "duration_ms": 6.62,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "comment-null",
+          "field": "content",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 112,
+          "duration_ms": 7.2,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "comment-wrong-type",
+          "field": "content",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 110,
+          "duration_ms": 3.6,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "comment-whitespace-only",
+          "field": "content",
+          "value_length": 3,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 150,
+          "duration_ms": 14.14,
+          "matched_expectation": true,
+          "assumption": "Assume whitespace-only comments are invalid; functional schemas may accept them."
+        },
+        {
+          "case": "comment-missing",
+          "field": "content",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 90,
+          "duration_ms": 4.31,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "comment-author-sub-extra",
+          "field": "author_sub",
+          "value_length": 10,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 127,
+          "duration_ms": 12.65,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "parent-id-zero",
+          "field": "p_comment_id",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 130,
+          "duration_ms": 4.39,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "malformed-json",
+          "field": "body",
+          "value_length": 9,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 158,
+          "duration_ms": 2.1,
+          "matched_expectation": true,
+          "assumption": "Malformed JSON should return a client error."
+        }
+      ]
+    },
+    {
+      "name": "post-update-boundaries",
+      "method": "PATCH",
+      "path": "/api/v1/discussions/posts/1",
+      "auth_role": "student",
+      "request_count": 8,
+      "results": [
+        {
+          "case": "empty-patch",
+          "field": "body",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 137,
+          "duration_ms": 3.73,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "title-empty",
+          "field": "title",
+          "value_length": 0,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 145,
+          "duration_ms": 8.93,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "title-max-200",
+          "field": "title",
+          "value_length": 200,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 536,
+          "duration_ms": 11.4,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "title-over-201",
+          "field": "title",
+          "value_length": 201,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 349,
+          "duration_ms": 3.82,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "title-null",
+          "field": "title",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 141,
+          "duration_ms": 13.63,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-max-10000",
+          "field": "content",
+          "value_length": 10000,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 10518,
+          "duration_ms": 11.51,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-over-10001",
+          "field": "content",
+          "value_length": 10001,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 10155,
+          "duration_ms": 14.84,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "owner-sub-extra",
+          "field": "owner_sub",
+          "value_length": 10,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 126,
+          "duration_ms": 3.7,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "comment-update-boundaries",
+      "method": "PATCH",
+      "path": "/api/v1/discussions/posts/1/comments/1",
+      "auth_role": "student",
+      "request_count": 5,
+      "results": [
+        {
+          "case": "empty-patch",
+          "field": "body",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 90,
+          "duration_ms": 4.55,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-min-1",
+          "field": "content",
+          "value_length": 1,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 259,
+          "duration_ms": 11.82,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-max-5000",
+          "field": "content",
+          "value_length": 5000,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 5258,
+          "duration_ms": 13.49,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-over-5001",
+          "field": "content",
+          "value_length": 5001,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 5153,
+          "duration_ms": 5.72,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "content-null",
+          "field": "content",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 112,
+          "duration_ms": 4.9,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "moderation-note-boundaries",
+      "method": "PATCH",
+      "path": "/api/v1/discussions/posts/1/moderation",
+      "auth_role": "faculty_instructor",
+      "request_count": 8,
+      "results": [
+        {
+          "case": "note-min-1",
+          "field": "moderation_note",
+          "value_length": 1,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 10528,
+          "duration_ms": 39.23,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "note-max-2000",
+          "field": "moderation_note",
+          "value_length": 2000,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 12527,
+          "duration_ms": 35.01,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "note-over-2001",
+          "field": "moderation_note",
+          "value_length": 2001,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 2161,
+          "duration_ms": 15.51,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "note-empty",
+          "field": "moderation_note",
+          "value_length": 0,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 155,
+          "duration_ms": 3.74,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "note-null",
+          "field": "moderation_note",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 120,
+          "duration_ms": 4.37,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "note-wrong-type",
+          "field": "moderation_note",
+          "value_length": null,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 118,
+          "duration_ms": 4.69,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "status-invalid",
+          "field": "mod_status",
+          "value_length": 7,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 220,
+          "duration_ms": 3.49,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "moderator-sub-extra",
+          "field": "moderator_sub",
+          "value_length": 10,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 130,
+          "duration_ms": 9.91,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "page-size-query-boundaries",
+      "method": "GET",
+      "path": "/api/v1/discussions/posts?page_size=FUZZ",
+      "auth_role": "student",
+      "request_count": 5,
+      "results": [
+        {
+          "case": "page_size-1",
+          "field": "page_size",
+          "value_length": 1,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 416,
+          "duration_ms": 14.56,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "page_size-2",
+          "field": "page_size",
+          "value_length": 3,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 22999,
+          "duration_ms": 33.72,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "page_size-3",
+          "field": "page_size",
+          "value_length": 1,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 148,
+          "duration_ms": 14.44,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "page_size-4",
+          "field": "page_size",
+          "value_length": 3,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 148,
+          "duration_ms": 15.0,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "page_size-5",
+          "field": "page_size",
+          "value_length": 10,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 162,
+          "duration_ms": 15.0,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "offset-query-boundaries",
+      "method": "GET",
+      "path": "/api/v1/discussions/posts?offset=FUZZ",
+      "auth_role": "student",
+      "request_count": 4,
+      "results": [
+        {
+          "case": "offset-1",
+          "field": "offset",
+          "value_length": 1,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 22999,
+          "duration_ms": 8.74,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "offset-2",
+          "field": "offset",
+          "value_length": 7,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 24,
+          "duration_ms": 7.05,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "offset-3",
+          "field": "offset",
+          "value_length": 2,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 146,
+          "duration_ms": 8.07,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "offset-4",
+          "field": "offset",
+          "value_length": 7,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 157,
+          "duration_ms": 6.46,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "post-id-path-boundaries",
+      "method": "GET",
+      "path": "/api/v1/discussions/posts/FUZZ",
+      "auth_role": "student",
+      "request_count": 6,
+      "results": [
+        {
+          "case": "post_id-1",
+          "field": "post_id",
+          "value_length": 1,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 10520,
+          "duration_ms": 6.48,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "post_id-2",
+          "field": "post_id",
+          "value_length": 1,
+          "expected_status": [
+            404,
+            422
+          ],
+          "actual_status": 404,
+          "response_bytes": 27,
+          "duration_ms": 24.5,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "post_id-3",
+          "field": "post_id",
+          "value_length": 2,
+          "expected_status": [
+            404,
+            422
+          ],
+          "actual_status": 404,
+          "response_bytes": 27,
+          "duration_ms": 23.11,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "post_id-4",
+          "field": "post_id",
+          "value_length": 3,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 152,
+          "duration_ms": 3.68,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "post_id-5",
+          "field": "post_id",
+          "value_length": 10,
+          "expected_status": [
+            404
+          ],
+          "actual_status": 404,
+          "response_bytes": 27,
+          "duration_ms": 7.01,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "post_id-6",
+          "field": "post_id",
+          "value_length": 10,
+          "expected_status": [
+            400,
+            404,
+            422
+          ],
+          "actual_status": 500,
+          "response_bytes": 21,
+          "duration_ms": 6.54,
+          "matched_expectation": false,
+          "assumption": "Assume out-of-range IDs fail safely."
+        }
+      ]
+    },
+    {
+      "name": "post-update-owner-student",
+      "method": "PATCH",
+      "path": "/api/v1/discussions/posts/8",
+      "auth_role": "student",
+      "request_count": 1,
+      "results": [
+        {
+          "case": "valid-title-update",
+          "field": "title",
+          "value_length": 27,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 354,
+          "duration_ms": 13.86,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "post-update-owner-faculty_instructor",
+      "method": "PATCH",
+      "path": "/api/v1/discussions/posts/8",
+      "auth_role": "faculty_instructor",
+      "request_count": 1,
+      "results": [
+        {
+          "case": "valid-title-update",
+          "field": "title",
+          "value_length": 27,
+          "expected_status": [
+            404
+          ],
+          "actual_status": 404,
+          "response_bytes": 29,
+          "duration_ms": 6.63,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "post-update-owner-admin",
+      "method": "PATCH",
+      "path": "/api/v1/discussions/posts/8",
+      "auth_role": "admin",
+      "request_count": 1,
+      "results": [
+        {
+          "case": "valid-title-update",
+          "field": "title",
+          "value_length": 27,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 354,
+          "duration_ms": 10.93,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "announcement-create-student",
+      "method": "POST",
+      "path": "/api/v1/discussions/posts",
+      "auth_role": "student",
+      "request_count": 1,
+      "results": [
+        {
+          "case": "valid-announcement",
+          "field": "post_type",
+          "value_length": 12,
+          "expected_status": [
+            403
+          ],
+          "actual_status": 403,
+          "response_bytes": 72,
+          "duration_ms": 4.34,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "announcement-create-faculty_instructor",
+      "method": "POST",
+      "path": "/api/v1/discussions/posts",
+      "auth_role": "faculty_instructor",
+      "request_count": 1,
+      "results": [
+        {
+          "case": "valid-announcement",
+          "field": "post_type",
+          "value_length": 12,
+          "expected_status": [
+            201
+          ],
+          "actual_status": 201,
+          "response_bytes": 369,
+          "duration_ms": 14.44,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "announcement-create-admin",
+      "method": "POST",
+      "path": "/api/v1/discussions/posts",
+      "auth_role": "admin",
+      "request_count": 1,
+      "results": [
+        {
+          "case": "valid-announcement",
+          "field": "post_type",
+          "value_length": 12,
+          "expected_status": [
+            201
+          ],
+          "actual_status": 201,
+          "response_bytes": 368,
+          "duration_ms": 27.7,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "moderation-role-student",
+      "method": "PATCH",
+      "path": "/api/v1/discussions/posts/8/moderation",
+      "auth_role": "student",
+      "request_count": 1,
+      "results": [
+        {
+          "case": "valid-moderation",
+          "field": "mod_status",
+          "value_length": 8,
+          "expected_status": [
+            403
+          ],
+          "actual_status": 403,
+          "response_bytes": 36,
+          "duration_ms": 6.83,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "moderation-role-faculty_instructor",
+      "method": "PATCH",
+      "path": "/api/v1/discussions/posts/8/moderation",
+      "auth_role": "faculty_instructor",
+      "request_count": 1,
+      "results": [
+        {
+          "case": "valid-moderation",
+          "field": "mod_status",
+          "value_length": 8,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 383,
+          "duration_ms": 15.57,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "comment-update-owner-faculty_instructor",
+      "method": "PATCH",
+      "path": "/api/v1/discussions/posts/8/comments/4",
+      "auth_role": "faculty_instructor",
+      "request_count": 1,
+      "results": [
+        {
+          "case": "valid-comment-update",
+          "field": "content",
+          "value_length": 27,
+          "expected_status": [
+            404
+          ],
+          "actual_status": 404,
+          "response_bytes": 29,
+          "duration_ms": 7.95,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "comment-update-owner-admin",
+      "method": "PATCH",
+      "path": "/api/v1/discussions/posts/8/comments/4",
+      "auth_role": "admin",
+      "request_count": 1,
+      "results": [
+        {
+          "case": "valid-comment-update",
+          "field": "content",
+          "value_length": 27,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 285,
+          "duration_ms": 11.06,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    },
+    {
+      "name": "post-delete-owner-faculty_instructor",
+      "method": "DELETE",
+      "path": "/api/v1/discussions/posts/FUZZ",
+      "auth_role": "faculty_instructor",
+      "request_count": 1,
+      "results": [
+        {
+          "case": "canary-delete",
+          "field": "post_id",
+          "expected_status": [
+            404
+          ],
+          "actual_status": 404,
+          "response_bytes": 0,
+          "duration_ms": null,
+          "matched_expectation": true,
+          "assumption": "A fresh student-owned canary was used; unauthorized record access is concealed with 404.",
+          "verification": "Captured by ffuf v2.1.0 using a fresh student-owned disposable canary and an explicit 200-599 status matcher."
+        }
+      ]
+    },
+    {
+      "name": "post-delete-owner-admin",
+      "method": "DELETE",
+      "path": "/api/v1/discussions/posts/FUZZ",
+      "auth_role": "admin",
+      "request_count": 1,
+      "results": [
+        {
+          "case": "canary-delete",
+          "field": "post_id",
+          "expected_status": [
+            204
+          ],
+          "actual_status": 204,
+          "response_bytes": 0,
+          "duration_ms": null,
+          "matched_expectation": true,
+          "assumption": "A fresh student-owned canary was used and deleted by admin; ffuf captured the empty-body 204.",
+          "verification": "Captured by ffuf v2.1.0 using a fresh student-owned disposable canary and an explicit 200-599 status matcher."
+        }
+      ]
+    },
+    {
+      "name": "keyword-query-boundaries",
+      "method": "GET",
+      "path": "/api/v1/discussions/posts?keyword=FUZZ",
+      "auth_role": "student",
+      "request_count": 3,
+      "results": [
+        {
+          "case": "keyword-empty",
+          "field": "keyword",
+          "value_length": 0,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 24096,
+          "duration_ms": 16.8,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "keyword-max-100",
+          "field": "keyword",
+          "value_length": 100,
+          "expected_status": [
+            200
+          ],
+          "actual_status": 200,
+          "response_bytes": 24,
+          "duration_ms": 7.93,
+          "matched_expectation": true,
+          "assumption": null
+        },
+        {
+          "case": "keyword-over-101",
+          "field": "keyword",
+          "value_length": 101,
+          "expected_status": [
+            422
+          ],
+          "actual_status": 422,
+          "response_bytes": 252,
+          "duration_ms": 3.86,
+          "matched_expectation": true,
+          "assumption": null
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "requests": 116,
+    "responses_by_status": {
+      "200": 35,
+      "405": 6,
+      "422": 55,
+      "201": 10,
+      "404": 6,
+      "500": 1,
+      "403": 2,
+      "204": 1
+    },
+    "http_500_responses": 1,
+    "unexpected_cases": [
+      {
+        "run": "post-id-path-boundaries",
+        "case": "post_id-6",
+        "expected": [
+          400,
+          404,
+          422
+        ],
+        "actual": 500
+      }
+    ]
+  }
+}
